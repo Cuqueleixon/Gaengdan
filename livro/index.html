@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
 <title>Gaengdan — Gangues de Tenkawa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +40,41 @@ b,strong{color:var(--ink); font-weight:700}
   html, body{background:#0a0a0a}
   .book{display:block; padding:0}
   .page{box-shadow:none; break-after:page}
+  .lnav, .lbar{display:none !important}
 }
+
+/* ---------- v3.8 · navegação na tela (capítulos, barra de leitura) ---------- */
+.toc-a{display:contents; color:inherit; text-decoration:none; cursor:pointer}
+.toc-a:hover .t{color:var(--yellow)}
+.lbar{position:fixed; left:0; right:0; top:0; height:3px; z-index:60; background:transparent; pointer-events:none}
+.lbar i{display:block; height:100%; background:var(--yellow); transform-origin:0 50%; transform:scaleX(0)}
+.lnav{position:fixed; z-index:50; font-family:var(--display)}
+.lnav a{color:inherit; text-decoration:none}
+.lnav-box{background:rgba(12,12,12,.94); border:1px solid #2c2c2a; border-radius:3px; padding:16px 14px 14px; box-shadow:0 18px 40px rgba(0,0,0,.55); backdrop-filter:blur(6px)}
+.lnav-t{margin:0 0 10px; font-size:10px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:#6c6c67}
+.lnav-t b{color:var(--yellow)}
+.lnav ol{list-style:none; margin:0; padding:0; display:grid; gap:2px}
+.lnav ol a{display:flex; gap:10px; align-items:baseline; padding:7px 10px; border-left:2px solid transparent; border-radius:2px; font-size:13.5px; font-weight:600; color:#b9b9b4; line-height:1.25}
+.lnav ol a .n{font-family:var(--mono); font-size:10.5px; color:#5d5d58; min-width:16px}
+.lnav ol a:hover{background:#181817; color:#fff}
+.lnav ol a.on{border-left-color:var(--yellow); background:#1a1a18; color:#fff}
+.lnav ol a.on .n{color:var(--yellow)}
+.lnav-topo{display:block; margin-top:10px; padding:8px 10px 0; border-top:1px solid #242423; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#7b7b76 !important}
+.lnav-topo:hover{color:var(--yellow) !important}
+.lnav-btn{display:none; align-items:center; gap:8px; padding:11px 16px; border:1px solid #3a3a37; border-radius:999px; background:#0d0d0d; color:var(--yellow); font:700 13px/1 var(--display); letter-spacing:.12em; text-transform:uppercase; cursor:pointer; box-shadow:0 10px 28px rgba(0,0,0,.6)}
+.lnav-btn:focus-visible, .lnav a:focus-visible{outline:2px solid var(--yellow); outline-offset:2px}
+/* tela larga: lista fixa à esquerda das folhas */
+@media screen and (min-width:1180px){
+  .lnav{left:max(16px, calc(50vw - 105mm - 250px)); top:50%; transform:translateY(-50%); width:220px}
+}
+/* tela estreita: botão flutuante que abre a lista */
+@media screen and (max-width:1179px){
+  .lnav{right:calc(14px + env(safe-area-inset-right, 0px)); bottom:calc(14px + env(safe-area-inset-bottom, 0px)); display:flex; flex-direction:column; align-items:flex-end; gap:10px}
+  .lnav-btn{display:inline-flex; order:2}
+  .lnav-box{display:none; order:1; width:min(300px, calc(100vw - 28px)); max-height:70vh; overflow:auto}
+  .lnav.aberto .lnav-box{display:block}
+}
+@media screen and (prefers-reduced-motion: no-preference){ .lbar i{transition:transform .12s linear} }
 
 /* ---------- tipografia ---------- */
 .eyebrow{font-weight:700; font-size:7.4pt; letter-spacing:.26em; text-transform:uppercase; color:var(--yellow); margin:0 0 3mm}
@@ -121,7 +157,7 @@ table{border-collapse:collapse; width:100%}
 .d-fig{margin:0}
 .d-fig img{display:block; width:72mm; height:96mm; object-fit:cover; object-position:50% 16%; border:1px solid #2a2a2a; border-top:2px solid var(--yellow); border-radius:2px}
 .d-txt{font-size:9.2pt; line-height:1.52}
-/* v3.6 · mapa de Tenkawa, sequelas e guia de rua */
+/* v3.6 · mapa de Tenkawa e sequelas */
 .tk-cidade{width:100%; height:auto; display:block; border:1px solid #262626; border-radius:3px; background:#0f1f31}
 .mapa-box{margin:2mm 0 4mm}
 .tk-svg{width:100%; height:auto; display:block; border:1px solid #262626; border-radius:2px}
@@ -141,16 +177,6 @@ table{border-collapse:collapse; width:100%}
 .seq-tab .tbl td{padding:1.4mm 2mm 1.4mm 0; line-height:1.3}
 .seq-tab .muted{color:var(--ink-3)}
 .rep-tab td{font-size:8.4pt; padding:1.4mm 2mm 1.4mm 0}
-.guia-blocos{display:flex; flex-direction:column; gap:5mm; margin-top:5mm}
-.guia{border:1px solid var(--line); border-left:2px solid var(--yellow); border-radius:2px; padding:3.4mm 4mm; background:var(--panel)}
-.guia header{display:flex; align-items:baseline; gap:3mm; margin-bottom:2.4mm; flex-wrap:wrap}
-.guia .gn{font-family:var(--mono); font-weight:700; font-size:8pt; color:var(--yellow)}
-.guia header b{font-weight:900; font-stretch:75%; font-size:15pt; text-transform:uppercase; line-height:1}
-.guia .gg{font-family:var(--mono); font-size:7.2pt; color:var(--ink-3); letter-spacing:.06em; text-transform:uppercase}
-.guia-c{display:grid; grid-template-columns:1.15fr 1fr; gap:5mm; font-size:8.4pt; line-height:1.42}
-.guia-c p{margin:0 0 1mm} .guia .lbl{font-size:6.8pt; letter-spacing:.16em; text-transform:uppercase; font-weight:700; margin:0 0 1mm}
-.guia ul,.guia ol{margin:0; padding-left:4.2mm} .guia li{margin-bottom:.8mm}
-.guia ol li::marker{font-family:var(--mono); color:var(--yellow); font-weight:700}
 .d-extra{margin-top:auto; padding-top:5mm; display:grid; grid-template-columns:1fr 1fr; gap:3mm}
 .d-extra.grown{margin-top:0; flex:1 0 auto}
 .d-extra .callout{padding:3.4mm 4.4mm}
@@ -258,6 +284,8 @@ table{border-collapse:collapse; width:100%}
 .arq{padding:3.4mm 4mm}
 .arq .e{display:block; margin-top:1.6mm; font-size:8.8pt; line-height:1.45; color:var(--ink-2)}
 .arq .i{font-family:var(--mono); font-size:7pt; color:var(--yellow); margin-right:1.6mm}
+.arq-tags{display:flex; flex-wrap:wrap; gap:1.2mm; margin-top:auto; padding-top:2mm}
+.arq-tags span{font-size:6pt; font-weight:700; letter-spacing:.14em; text-transform:uppercase; line-height:1; padding:.9mm 1.5mm; border-radius:1px; color:var(--t); border:1px solid color-mix(in srgb, var(--t) 45%, transparent); background:color-mix(in srgb, var(--t) 10%, transparent)}
 .fxc p{font-size:8.6pt; line-height:1.5; color:var(--ink-2); margin:2mm 0 0}
 .mech{display:block; margin-top:3mm; padding-top:2.6mm; border-top:1px solid var(--line); font-size:8.9pt; line-height:1.45; color:var(--ink)}
 .mech::before{content:"Efeito"; display:block; font-weight:700; font-size:6.4pt; letter-spacing:.22em; text-transform:uppercase; color:var(--yellow); margin-bottom:.8mm}
@@ -541,7 +569,7 @@ table{border-collapse:collapse; width:100%}
     <div class="grid2" style="margin-top:3mm">
       <div class="formula"><span class="k">Q.V — Quantidade de vida</span><span class="f">7 × CON + Nível</span></div>
       <div class="formula"><span class="k">E.S — Estamina</span><span class="f">4 × PRE + Nível</span></div>
-      <div class="formula"><span class="k">C.A — Classe de armadura</span><span class="f">CON + AGI</span></div>
+      <div class="formula"><span class="k">C.A — Classe de armadura</span><span class="f">(FOR + AGI) ÷ 2</span></div>
       <div class="formula"><span class="k">Movimentação</span><span class="f">AGI + INT / 1.5</span><span class="s">Arredondando para baixo</span></div>
     </div>
   </div>
@@ -564,7 +592,7 @@ table{border-collapse:collapse; width:100%}
     <div class="grid3" style="margin-top:3mm">
       <div class="formula"><span class="k">Q.V</span><span class="f">7 × 6 + 1 = 43</span></div>
       <div class="formula"><span class="k">E.S</span><span class="f">4 × 6 + 1 = 25</span></div>
-      <div class="formula"><span class="k">C.A</span><span class="f">6 + 8 = 14</span></div>
+      <div class="formula"><span class="k">C.A</span><span class="f">(8 + 8) ÷ 2 = 8</span></div>
     </div>
   </div>
 
@@ -581,7 +609,7 @@ table{border-collapse:collapse; width:100%}
       <div class="act"><span class="lbl"><i class="belt b-laranja"></i>Faixa laranja</span><span class="nm">2º arquétipo</span></div>
       <div class="act"><span class="lbl"><i class="belt b-preta"></i>Faixa preta</span><span class="nm">3º arquétipo</span></div>
     </div>
-    <div class="grid3 cards" id="arqs"></div>
+    <div class="grid3 cards" id="arqs" data-fit></div>
   </div>
 </section>
 
@@ -916,23 +944,6 @@ table{border-collapse:collapse; width:100%}
   </div>
 </section>
 
-<!-- ============ GUIA DE RUA (v3.6) ============ -->
-<section class="page flow" data-run="Guia de rua" id="c-guia">
-  <header class="ch-head">
-    <p class="eyebrow"><span class="num">10</span>Capítulo</p>
-    <h2 class="h1">Guia de rua</h2>
-    <div class="kr">거리</div>
-    <p class="lead">Para o mestre: um lugar icônico, três rumores e uma tabela de encontros para cada um dos 15 distritos. Use quando os jogadores entrarem num bairro e você precisar de algo acontecendo agora.</p>
-  </header>
-  <div class="grid2">
-    <div class="callout"><p class="lbl y" style="margin-bottom:1.6mm">Lugar icônico</p><p>O ponto que todo mundo do distrito conhece. Bom para marcar encontros, esconder coisas e começar brigas.</p></div>
-    <div class="callout"><p class="lbl y" style="margin-bottom:1.6mm">Rumores</p><p>O que se fala nas ruas. Alguns são verdade, outros são isca: o mestre decide qual é qual.</p></div>
-    <div class="callout"><p class="lbl y" style="margin-bottom:1.6mm">Encontros (1d4)</p><p>Role quando o grupo cruzar o distrito, ou escolha um. Combina com a regra do território e com a reputação do grupo com a gangue.</p></div>
-    <div class="callout"><p class="lbl y" style="margin-bottom:1.6mm">Reputação muda tudo</p><p>Com reputação <b>+2</b> ou mais, troque o encontro hostil por um aviso. Com <b>−2</b> ou menos, todo encontro neutro vira uma emboscada.</p></div>
-  </div>
-  <div class="guia-blocos" id="guia1"></div>
-</section>
-<div id="guia" style="display:contents"></div>
 </main>
 
 <script>
@@ -1050,21 +1061,21 @@ const DX = [
 ];
 
 const ARQS = [
- ["Lutador Constante","Recebe 4 de Q.V e 4 de E.S."],
+ ["Lutador Constante","Recebe 8 de Q.V e 8 de E.S."],
  ["Corpo Preparado","Aumento do dado de CON."],
- ["Fôlego Controlado","+4 de E.S e +2 por nível."],
- ["Treino Diário","+1 no acerto de FOR ou AGI e +4 + CON de Q.V."],
+ ["Fôlego Controlado","+8 de E.S e +2 por nível."],
+ ["Treino Diário","+1 no acerto de FOR ou AGI e +6 de Q.V."],
  ["Mente Disciplinada","Aumento de status de INT e aumento de 1 de C.A."],
  ["Corpo Flexível","Aumento de AGI e +4 de E.S."],
- ["Ossos Fortes","Aumento de 2 de C.A e +1 de Bloqueio."],
- ["Resistência Natural","Recebe seu CON como bônus de vida máxima."],
+ ["Ossos Fortes","+1 de C.A, +1 de Bloqueio e +6 de Q.V."],
+ ["Resistência Natural","Recebe 2× seu CON como bônus de vida máxima."],
  ["Controle Emocional","+2 no acerto e +2 em dados de INT."],
  ["Lealdade ao Estilo","+2 de dano e acerto em rolagens que usem sua técnica própria."],
- ["Disciplina de Respiração","Aumenta sua vida em 10 + CON."],
+ ["Disciplina de Respiração","+6 de E.S e, no início de cada turno em combate, recupera 3 de E.S."],
  ["Estilo de Vida Saudável","Aumento de 15 em E.S."],
  ["Corpo Leve","+3.5 de movimentação e +1 de acerto com AGI."],
  ["Estágio de Pausa","Descanso curto funciona como descanso longo."],
- ["Treino Mental","Aumento de INT e +12 de vida, ou aumento de PRE e +15 de E.S."],
+ ["Treino Mental","Aumento de INT e +8 de vida, ou aumento de PRE e +6 de E.S."],
  ["Recuperar Músculo","Durante o combate, pode usar sua ação de movimento para se curar em 8 + CON."],
  ["Bloquear Concreto","Ao receber um ataque, pode usar sua reação como contra-ataque."],
  ["Instinto de Rua","+1 de C.A e +1 de movimentação ao lutar dentro do seu próprio distrito."]
@@ -1367,7 +1378,16 @@ $('#districts').innerHTML = DISTRICTS.map((d,i)=>`
 </section>`).join('');
 
 // arquétipos
-$('#arqs').innerHTML = ARQS.map((a,i)=>`<div class="card arq"><span class="nm"><span class="i">${pad(i+1)}</span>${a[0]}</span><span class="e">${a[1]}</span></div>`).join('');
+/* v3.8 · etiquetas para comparar os arquétipos de bate-olho */
+const ARQ_TAG = {qv:['Vida','#e0483c'], es:['Estamina','#f5c400'], ca:['Defesa','#4f8fe0'], at:['Ataque','#e07a2c'], dd:['Dado','#9d6fe0'], ut:['Utilidade','#3fae6a']};
+const ARQ_TAGS = {
+  'Lutador Constante':['qv','es'], 'Corpo Preparado':['dd'], 'Fôlego Controlado':['es'], 'Treino Diário':['at','qv'],
+  'Mente Disciplinada':['dd','ca'], 'Corpo Flexível':['dd','es'], 'Ossos Fortes':['ca','qv'], 'Resistência Natural':['qv'],
+  'Controle Emocional':['at'], 'Lealdade ao Estilo':['at'], 'Disciplina de Respiração':['es'], 'Estilo de Vida Saudável':['es'],
+  'Corpo Leve':['ut','at'], 'Estágio de Pausa':['ut'], 'Treino Mental':['dd','qv','es'], 'Recuperar Músculo':['qv'],
+  'Bloquear Concreto':['ca','at'], 'Instinto de Rua':['ca','ut'],
+};
+$('#arqs').innerHTML = ARQS.map((a,i)=>`<div class="card arq"><span class="nm"><span class="i">${pad(i+1)}</span>${a[0]}</span><span class="e">${a[1]}</span>${(ARQ_TAGS[a[0]] || []).length ? `<span class="arq-tags">${ARQ_TAGS[a[0]].map(t => `<span style="--t:${ARQ_TAG[t][1]}">${ARQ_TAG[t][0]}</span>`).join('')}</span>` : ''}</div>`).join('');
 
 // efeitos
 const fxHTML = e=>`<div class="card fxc"><span class="nm">${e[0]}</span><p>${e[1]}</p><span class="mech">${e[2]}</span></div>`;
@@ -1435,7 +1455,7 @@ $('#styles').innerHTML = STYLES.map((s,i)=>{
 
 // numeração das folhas, cabeçalho e rodapé
 /* =====================================================================
-   v3.6 · MAPA DE TENKAWA, SEQUELAS E GUIA DE RUA
+   v3.6 · MAPA DE TENKAWA E SEQUELAS
    ===================================================================== */
 const escL = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* v3.7: mapa de cidade (arte em ../owlbear/tenkawa-mapa.svg) */
@@ -1532,62 +1552,6 @@ const SEQUELAS = [
 ];
 $('#seqTab').innerHTML = [0, 10].map(o => `<table class="tbl"><tbody>${SEQUELAS.slice(o, o + 10).map((s, i) => `<tr><td class="n">${o + i + 1}</td><td><b>${s[0]}</b><br><span class="muted">${s[1]}</span></td></tr>`).join('')}</tbody></table>`).join('');
 
-/* guia de rua: lugar icônico, 3 rumores e 4 encontros por distrito (mesma ordem de DISTRICTS) */
-const GUIA = [
- {l:['Cais 7 e o Mercado de Peixe','Às 4 da manhã, entre caixas de gelo e lanternas vermelhas, os Akagiri Blades conferem cada carga que chega. Quem compra peixe ali compra silêncio junto.'],
-  r:['Um barco de Okinawa atraca toda lua nova sem acender as luzes.','Shun Akamine nunca é visto fora da névoa — há quem diga que ele não existe.','Um velho do mercado afia facas que já mataram gente.'],
-  e:['Vigias dos Blades pedem identificação na entrada do cais.','Um pescador ferido pede ajuda para esconder uma caixa lacrada.','Contrabandistas rivais descarregando às pressas: ninguém pode ver.','A névoa sobe de repente e alguém começa a seguir o grupo.']},
- {l:['O Alto-Forno nº 3','A siderúrgica fechou em 1989, mas o forno nunca esfriou de verdade: virou arena. Sexta à noite, o eco das apostas cobre o barulho dos ossos.'],
-  r:['Di Paulo lutou 40 vezes no forno e nunca caiu.','O ferro-velho compra qualquer coisa, inclusive o que sobrou de quem perdeu.','A matilha está recrutando alunos do 2º ano para uma guerra.'],
-  e:['Três Dogs cobram “pedágio” na ponte da fábrica.','Um operário demitido troca informação por comida.','Desafio aberto na arena: o prêmio é bom, os inimigos também.','Um cão enorme, de verdade, guardando o ferro-velho.']},
- {l:['Rua das Bandeiras','Varal de bandeiras de todos os países, cheiro de dendê e churrasco, música saindo de um boteco. É o único lugar de Tenkawa onde a polícia pede licença para entrar.'],
-  r:['Dendê já mandou três gangues embora sem dar um soco.','Uma roda de capoeira treina lutadores à noite, de portas fechadas.','Alguém do Centro quer derrubar o bairro para erguer um shopping.'],
-  e:['Uma roda de capoeira chama o grupo para jogar (teste de AGI).','Moradores fecham a rua ao ver forasteiros com cara de briga.','Uma senhora oferece comida e conta um segredo do bairro.','Cobradores de outra gangue intimidando um comerciante.']},
- {l:['Pátio dos Contêineres','Um labirinto de aço empilhado em seis andares, varrido por holofotes que giram. A Kaihou sabe o que há em cada contêiner, ou sabe quem paga para ninguém saber.'],
-  r:['Um contêiner azul não sai do porto há três anos.','Ren Ishikawa negocia com gente de fora do país.','O guindaste 12 é usado para fazer gente sumir.'],
-  e:['Estivadores com ganchos fazendo a ronda.','Uma negociação entre gangues em andamento.','Um clandestino escondido num contêiner pede ajuda.','O holofote para no grupo: alguém deu o alarme.']},
- {l:['Hotel Imperial','Lustres, carpete vermelho e salões onde vereadores jantam com quem não deveriam. Ninguém briga no saguão; os acordos é que são sangrentos.'],
-  r:['Aiko Mizuhara tem fotos de metade da câmara municipal.','Um garçom vende o cardápio das reuniões secretas.','Um herdeiro rico procura lutadores para ser seus guarda-costas.'],
-  e:['Seguranças de terno pedem para o grupo se retirar.','Um mensageiro de luvas brancas entrega um convite sem remetente.','Um político bêbado provoca o lutador mais forte do grupo.','Fotógrafos na porta: alguém não quer aparecer no jornal.']},
- {l:['Bilhar Lua de Prata','Fumaça, mesas verdes e pachinko piscando. Nos fundos, uma porta sem maçaneta leva ao cassino que oficialmente não existe.'],
-  r:['Kaito Aramaki ganhou o distrito numa única partida de mahjong.','Toda dívida com os Wolves vira um segredo cobrado depois.','Um crupiê marca as cartas para quem paga mais.'],
-  e:['Desafio de sinuca valendo uma informação.','Um devedor fugindo dos Wolves pede proteção.','Briga de bar com cadeiras voando.','Um informante oferece o estilo de luta de um rival.']},
- {l:['O Ringue de Neve','Um estacionamento abandonado onde os Tora Onis lutam sem camisa, até no inverno. Quem entra só para olhar já aceitou o desafio.'],
-  r:['Ryu Nakajima mandou um lutador ao hospital por uma reverência mal feita.','Os Onis respeitam quem perde lutando até o fim.','Existe o “desafio dos cem”: cem lutas seguidas, sem descanso.'],
-  e:['Um Oni desafia o membro mais forte do grupo para um duelo.','O frio corta: −2 de E.S por cena ao ar livre.','Um aluno espancado caído na neve.','Uma iniciação da gangue: interromper é declarar guerra.']},
- {l:['Plataforma 4 (desativada)','A estação fechou depois de um desabamento em 1987, mas os trens ainda ecoam lá embaixo. Os Yurei Ghosts usam os túneis para estar em todo lugar.'],
-  r:['Kiyomi Fujioka não é o nome verdadeiro dela.','Um túnel liga a estação ao porão da escola.','Quem entra sem guia sai três dias depois, quando sai.'],
-  e:['As luzes apagam: escuridão total.','Um mendigo conhece o caminho e cobra em cigarros.','Pichações recentes parecem falar com o grupo.','Um Ghost estava observando desde o começo.']},
- {l:['Garagem 24 Horas','Oficina, posto e ponto de encontro: carros rebaixados, motos envenenadas e um mural com o recorde de travessia de Tenkawa.'],
-  r:['Sora Minamoto cruzou a cidade inteira em 11 minutos.','A Hokuto entrega qualquer coisa, para qualquer um, pelo preço certo.','Um piloto sumiu depois de recusar um serviço.'],
-  e:['Um racha improvisado: aposte ou saia da pista.','Uma entrega urgente precisa de escolta.','Blitz da polícia de moto.','Uma carona oferecida para o lugar errado.']},
- {l:['Pátio de Manobras e o Vagão 38','Trilhos que não levam a lugar nenhum e vagões pintados com o símbolo dos Breakers. O vagão 38 é sala de reunião, enfermaria e cadeia.'],
-  r:['Tatsuya Kurobe dorme num vagão diferente a cada noite.','Um trem sem maquinista passa às 3h17.','Os Breakers sabotaram a linha do Centro em 1992.'],
-  e:['Emboscada entre os vagões.','Um trem de carga em movimento: lutar em cima dele pede teste de AGI.','Moleques do distrito vendem informação por moedas.','Um Breaker ferido foge de alguém.']},
- {l:['Praça dos Carvalhos','Árvores antigas, crianças jogando beisebol e uma associação de moradores impecável. Tudo parece calmo — e é exatamente isso que a Aoi Syndicate vende.'],
-  r:['Yuuta Nanase escolhe vereadores como quem move peças de xadrez.','Um professor da escola trabalha para a Aoi.','A associação de moradores tem uma ficha de cada pessoa do bairro.'],
-  e:['Vizinhos chamam a polícia por qualquer barulho.','Um convite educado para conversar “como gente civilizada”.','Um aluno rico paga bem por um serviço sujo.','Seguranças particulares fazendo a ronda.']},
- {l:['A Pedreira','Crateras, máquinas enferrujadas e fósseis que ninguém tirou do lugar. O Kaseki Clan vive entre as ruínas como se fosse uma fortaleza.'],
-  r:['Masaru Oogami desceu sozinho ao túnel novo e voltou diferente.','Há fósseis que colecionadores pagariam fortunas para ter.','O clã treina carregando pedras morro acima.'],
-  e:['Desabamento: teste de AGI para não ficar preso.','Catadores de sucata armados com ferramentas.','Um colecionador estrangeiro procura um guia.','Membros do clã num treino brutal: assistir ou participar?']},
- {l:['Boulevard do Rio Dourado','Neon refletido na água, boates, karaokês e lojas de grife. Os Kin\'u Angels andam impecáveis e garantem que ninguém estrague a festa.'],
-  r:['Noboru Tatsumi nunca perdeu uma luta de terno.','Um karaokê guarda o dinheiro de três gangues.','Alguém de dentro está traindo os Angels.'],
-  e:['A boate barra quem não está bem vestido.','Uma noite de karaokê vira duelo de honra.','Um comerciante extorquido pede ajuda em segredo.','Convite para uma festa num barco no rio.']},
- {l:['A Curva do Diabo','Estrada sinuosa no alto da colina, com Tenkawa inteira lá embaixo. Toda sexta, os Nagaoka Riders fecham a pista para os rachas.'],
-  r:['Hinata Moriyama nunca freou na Curva do Diabo.','A moto do último acidente foi sabotada.','Os Riders aceitam qualquer um que vença um racha.'],
-  e:['Racha: teste de AGI contra um piloto.','Faróis no escuro: uma gangue rival subindo a colina.','Um piloto ferido na beira da estrada.','A polícia armando uma blitz no pé da colina.']},
- {l:['Fliperama Centro 94','Território neutro: barulho de fichas, jogos de luta e mesas onde as gangues assinam tréguas. Quem briga ali, briga contra todo mundo.'],
-  r:['Kazuo Hayashida decide quem governa cada distrito.','O subsolo do fliperama recebe as reuniões dos líderes.','Alguém quer que a próxima trégua fracasse.'],
-  e:['Um campeão de fliperama desafia o grupo valendo XP.','Líderes reunidos: olhe, mas não encoste.','Um mensageiro do Kage no Mura traz um recado.','Uma briga começa e todos olham para o grupo.']},
-];
-const blocoGuia = i => { const x = DISTRICTS[i], g = GUIA[i]; return `<article class="guia">
-  <header><span class="gn">${String(i+1).padStart(2,'0')}</span><b>${escL(curto(x.t))}</b><span class="gg">${escL(x.g)} · ${escL(x.l)}</span></header>
-  <div class="guia-c"><div><p class="lbl y">Lugar · ${escL(g.l[0])}</p><p>${escL(g.l[1])}</p><p class="lbl y" style="margin-top:2mm">Rumores</p><ul>${g.r.map(r => `<li>${escL(r)}</li>`).join('')}</ul></div>
-  <div><p class="lbl y">Encontros (1d4)</p><ol>${g.e.map(e => `<li>${escL(e)}</li>`).join('')}</ol></div></div></article>`; };
-$('#guia1').innerHTML = blocoGuia(0);
-{ const resto = DISTRICTS.map((_, i) => i).slice(1), pags = [];
-  for(let k = 0; k < resto.length; k += 3) pags.push(resto.slice(k, k + 3));
-  $('#guia').innerHTML = pags.map(p => `<section class="page flow" data-run="Guia de rua"><div class="guia-blocos">${p.map(blocoGuia).join('')}</div></section>`).join(''); }
 
 const PAGES = [...document.querySelectorAll('.book > .page, .book > div > .page')];
 const pageOf = {};
@@ -1614,10 +1578,50 @@ const CH = [
  ['06','Itens e consumíveis','Armas, objetos improvisados e recuperação','c-itens'],
  ['07','Classes','10 classes e seus bônus','c-classes'],
  ['08','Artes marciais','11 estilos e suas técnicas','c-artes'],
- ['09','Técnica própria','Como criar a sua, passo a passo','c-tecnica'],
- ['10','Guia de rua','Lugares, rumores e encontros dos 15 distritos','c-guia']
+ ['09','Técnica própria','Como criar a sua, passo a passo','c-tecnica']
 ];
-$('#toc').innerHTML = CH.map(c=>`<li><span class="n">${c[0]}</span><span class="t">${c[1]}<small>${c[2]}</small></span><span class="p">${TOC[c[3]]||'—'}</span></li>`).join('');
+$('#toc').innerHTML = CH.map(c=>`<li><a class="toc-a" href="#${c[3]}"><span class="n">${c[0]}</span><span class="t">${c[1]}<small>${c[2]}</small></span><span class="p">${TOC[c[3]]||'—'}</span></a></li>`).join('');
+
+/* v3.8 · navegação na tela (não sai na impressão): capítulos ao lado no PC, botão no celular,
+   barra de leitura e "voltar ao topo". O capítulo em que você está fica marcado. */
+{
+  const nav = document.createElement('nav');
+  nav.className = 'lnav'; nav.setAttribute('aria-label', 'Capítulos do livro');
+  nav.innerHTML = `<button class="lnav-btn" type="button" aria-expanded="false" aria-controls="lnavLista">☰ <span>Capítulos</span></button>
+    <div class="lnav-box" id="lnavLista"><p class="lnav-t">Gaengdan · <b>capítulos</b></p><ol>${CH.map(c => `<li><a href="#${c[3]}" data-cap="${c[1]}"><span class="n">${c[0]}</span>${c[1]}</a></li>`).join('')}</ol>
+    <a class="lnav-topo" href="#topo">↑ Voltar à capa</a></div>`;
+  document.body.appendChild(nav);
+  const barra = document.createElement('div'); barra.className = 'lbar'; barra.innerHTML = '<i></i>'; document.body.appendChild(barra);
+  PAGES[0].id = PAGES[0].id || 'topo';
+  const btn = nav.querySelector('.lnav-btn');
+  const abrir = on => { nav.classList.toggle('aberto', on); btn.setAttribute('aria-expanded', on); };
+  btn.addEventListener('click', () => abrir(!nav.classList.contains('aberto')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') abrir(false); });
+  // pular para um capítulo: rola suave (o livro pode estar reduzido no celular, então usa scrollIntoView)
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const alvo = document.getElementById(a.getAttribute('href').slice(1)); if (!alvo) return;
+    e.preventDefault(); abrir(false);
+    alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+  // capítulo atual + barra de leitura
+  const links = [...nav.querySelectorAll('a[data-cap]')];
+  let pend = false;
+  const marcar = () => {
+    pend = false;
+    const meio = innerHeight * 0.35;
+    let atual = '';
+    for (const pg of PAGES) { if (pg.getBoundingClientRect().top <= meio) atual = pg.dataset.run || atual; else break; }
+    links.forEach(l => l.classList.toggle('on', l.dataset.cap === atual));
+    const h = document.documentElement.scrollHeight - innerHeight;
+    barra.firstChild.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+  };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(marcar); } }, { passive: true });
+  addEventListener('resize', marcar); marcar();
+  // abriu com #capitulo no endereço: vai direto para lá depois que as fontes carregam
+  if (location.hash.length > 1) document.fonts.ready.then(() => { document.getElementById(location.hash.slice(1))?.scrollIntoView(); requestAnimationFrame(marcar); });
+}
 
 // distritos: ajusta o corpo do texto para a folha ficar completa
 const MM = () => PAGES[0].getBoundingClientRect().height / 297;
