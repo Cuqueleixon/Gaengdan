@@ -580,6 +580,13 @@ body.ro #sheetView :is(input,select,textarea,.tok,.pip,.chip,.photo){pointer-eve
 .live{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--green)}
 .live::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor; animation:blink 1.6s steps(2) infinite}
 .live.off{color:var(--ink-3)} .live.off::before{animation:none}
+/* v3.8 · luzinha do Owlbear do mestre */
+.obr-st{display:none; align-items:center; gap:6px; align-self:center; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; padding:5px 9px; border:1px solid var(--line); border-radius:2px; cursor:help}
+.obr-st.on,.obr-st.off{display:inline-flex}
+.obr-st::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor}
+.obr-st.on{color:var(--green); border-color:color-mix(in srgb, var(--green) 45%, transparent)}
+.obr-st.off{color:var(--ink-3)}
+@media (max-width:560px){ .shield-sum{display:grid; grid-template-columns:repeat(4,minmax(0,1fr))} .shield-sum .stat{min-width:0} .shield-sum .live,.shield-sum .obr-st{grid-column:span 2; justify-self:start} }
 .fighters{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr)); gap:12px}
 .fighter{position:relative; background:linear-gradient(180deg,var(--panel),#171519); border:1px solid var(--line); border-radius:3px; padding:14px; display:grid; gap:11px; min-width:0}
 .fighter.danger{border-color:rgba(242,194,48,.55)}
@@ -687,6 +694,7 @@ body.ro #sheetView :is(input,select,textarea,.tok,.pip,.chip,.photo){pointer-eve
 .foto-item .in{padding:8px 10px}
 .fotos-acoes{display:flex; gap:8px; flex-wrap:wrap}
 .npc-quick{display:flex; gap:6px; align-items:center; flex-wrap:wrap}
+.npc-quick .num-in{width:64px; flex:0 0 64px; text-align:center}
 .f-actions{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; margin-left:auto}
 /* v3.1 · pasta e token no card */
 .f-org{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
@@ -1570,6 +1578,8 @@ body{background:#080808}
 .sheet{max-height:none; min-height:0; width:min(1200px, calc(100% - 64px))}
 html:has(#sheetView:not([hidden])) body{overflow-y:hidden}
 @media (max-width:760px){ html:has(#sheetView:not([hidden])) body{overflow-y:auto} }
+/* v3.8: no celular a ficha ocupa a tela inteira (a largura acima deixava 64px vazios à direita) */
+@media (max-width:760px){ .sheet{width:100%; margin:0} }
 @media (max-height:820px) and (min-width:761px){
   .sheet > .hero{padding:12px 18px 10px; gap:8px 16px}
   .sheet .hero-pic{width:52px; height:66px; font-size:24px}
@@ -1692,7 +1702,10 @@ a.tabs-act, a.navbtn{text-decoration:none; display:inline-block}
 .pop-video video{display:block; width:100%; max-height:52vh; background:#000}
 .pop-video.yt{aspect-ratio:16 / 9}
 .pop-video.yt iframe{display:block; width:100%; height:100%; border:0}
-.vid-play{position:absolute; inset:0; margin:auto; width:170px; height:54px; background:var(--yellow); color:#0b0b0b; border:0; border-radius:2px; font-family:var(--ui); font-weight:800; letter-spacing:.12em; text-transform:uppercase; cursor:pointer}
+.vid-erro{display:grid; gap:10px; place-items:center; padding:22px 14px; text-align:center; color:#ddd}
+.vid-erro p{margin:0}
+.vid-erro .btn{text-decoration:none}
+.vid-play{position:absolute; inset:0; margin:auto; width:230px; height:54px; background:var(--yellow); color:#0b0b0b; border:0; border-radius:2px; font-family:var(--ui); font-weight:800; letter-spacing:.12em; text-transform:uppercase; cursor:pointer}
 .cine-wrap{position:fixed; inset:0; z-index:120; background:#000; display:grid; place-items:center; animation:fadeIn .3s ease-out}
 .cine-box{position:absolute; inset:56px 0 0 0; display:grid; place-items:center}
 .cine-box video{width:100%; height:100%; object-fit:contain; background:#000}
@@ -1720,6 +1733,12 @@ a.tabs-act, a.navbtn{text-decoration:none; display:inline-block}
   border:0; background:transparent; color-scheme:dark;
 }
 body.com-cel .toast{bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
+/* v3.8 · no telefone o celular abre na tela inteira (a janelinha ficava apertada e a página rolava por baixo) */
+@media (max-width:560px){
+  .cel-janela{inset:0; right:0; bottom:0; width:100vw; height:100vh; height:100dvh; background:#050505}
+  body.cel-aberto{overflow:hidden}
+  body.cel-aberto .cel-fab{display:none}
+}
 
 /* animação dos dados (a mesma do Owlbear: gravação VHS de 1994) */
 /* v3.6 · cor do personagem, reputação, sequelas e linha do tempo */
@@ -1841,7 +1860,12 @@ body.com-cel .toast{bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
   width:min(460px, calc(100vw - 16px)); height:min(320px, calc((100vw - 16px) * .7));
   border:0; background:transparent; color-scheme:dark;
 }
-@media print{ .cel-fab, .cel-janela{display:none !important} }</style>
+@media print{ .cel-fab, .cel-janela{display:none !important} }
+/* v3.8 · telefone: campos com pelo menos 16px (o iPhone dava zoom na página ao tocar num campo e não voltava) */
+@media (max-width:760px) and (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select{font-size:16px !important}
+  .btn{min-height:38px}
+}</style>
 <div class="grain" aria-hidden="true"></div>
 <button class="cel-fab" id="celFab" hidden aria-expanded="false" aria-label="Abrir o celular" title="Celular: conversas entre personagens">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 1.5h8A2.5 2.5 0 0 1 18.5 4v16a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 20V4A2.5 2.5 0 0 1 8 1.5Zm0 2a.5.5 0 0 0-.5.5v7h9V4a.5.5 0 0 0-.5-.5H8Zm-.5 9.5v7c0 .28.22.5.5.5h8a.5.5 0 0 0 .5-.5v-7h-9Zm1.5 1.5h1.6v1.4H9V14.5Zm2.7 0h1.6v1.4h-1.6V14.5Zm2.7 0H16v1.4h-1.6V14.5ZM9 17h1.6v1.4H9V17Zm2.7 0h1.6v1.4h-1.6V17Zm2.7 0H16v1.4h-1.6V17ZM10 5.5h4V6.6h-4V5.5Z"/></svg>
@@ -1851,7 +1875,7 @@ body.com-cel .toast{bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
 <header class="topbar">
   <div class="brand">
     <div class="logo">GAENG<b>DAN</b></div>
-    <span class="hangul" aria-hidden="true">갱단</span><span class="ver" title="Versão da ficha">v3.7</span>
+    <span class="hangul" aria-hidden="true">갱단</span><span class="ver" title="Versão da ficha">v3.8</span>
     <span class="tagline">Tenkawa, 1994</span>
   </div>
   <nav class="nav" aria-label="Seções">
@@ -2316,7 +2340,7 @@ body.com-cel .toast{bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
           <table class="tbl"><tbody>
             <tr><th>Q.V</th><td>7 × CON + Nível</td></tr>
             <tr><th>E.S</th><td>4 × PRE + Nível</td></tr>
-            <tr><th>C.A</th><td>CON + AGI</td></tr>
+            <tr><th>C.A</th><td>(FOR + AGI) ÷ 2</td></tr>
             <tr><th>Movim.</th><td>(AGI + INT) ÷ 1,5, para baixo</td></tr>
             <tr><th>Por nível</th><td>+2 + CON Q.V · +1 + PRE E.S · +1 PC</td></tr>
             <tr><th>1 PC</th><td>técnica própria, ou +4 + CON Q.V, ou +PRE + 6 E.S</td></tr>
@@ -2493,22 +2517,22 @@ const CLASSES = {
   predador:    {n:'Predador',        d:'+2 de movimentação e +4 de acerto contra um alvo se você estiver furtivo.'},
 };
 const ARCHS = [
-  {id:'constante',  n:'Lutador Constante',          d:'+4 de Q.V e +4 de E.S.', qv:4, es:4},
+  {id:'constante',  n:'Lutador Constante',          d:'+8 de Q.V e +8 de E.S.', qv:8, es:8},
   {id:'preparado',  n:'Corpo Preparado',            d:'Aumento do dado de CON.', inc:1, incAttr:'CON'},
-  {id:'folego',     n:'Fôlego Controlado',          d:'+4 de E.S e +2 por nível.', es:s=>4+2*s.N},
-  {id:'treino',     n:'Treino Diário',              d:'+1 no acerto de FOR ou AGI e +4 + CON de Q.V.', qv:s=>4+s.CON},
+  {id:'folego',     n:'Fôlego Controlado',          d:'+8 de E.S e +2 por nível.', es:s=>8+2*s.N},
+  {id:'treino',     n:'Treino Diário',              d:'+1 no acerto de FOR ou AGI e +6 de Q.V.', qv:6},
   {id:'mente',      n:'Mente Disciplinada',         d:'Aumento do dado de INT e +1 de C.A.', inc:1, incAttr:'INT', ca:1},
   {id:'flexivel',   n:'Corpo Flexível',             d:'Aumento do dado de AGI e +4 de E.S.', inc:1, incAttr:'AGI', es:4},
-  {id:'ossos',      n:'Ossos Fortes',               d:'+2 de C.A e +1 de Bloqueio.', ca:2},
-  {id:'resist',     n:'Resistência Natural',        d:'Recebe seu CON como bônus de vida máxima.', qv:s=>s.CON},
+  {id:'ossos',      n:'Ossos Fortes',               d:'+1 de C.A, +1 de Bloqueio e +6 de Q.V.', ca:1, qv:6},
+  {id:'resist',     n:'Resistência Natural',        d:'Recebe 2× seu CON como bônus de vida máxima.', qv:s=>2*s.CON},
   {id:'emocional',  n:'Controle Emocional',         d:'+2 no acerto e +2 em dados de INT.'},
   {id:'lealdade',   n:'Lealdade ao Estilo',         d:'+2 de dano e acerto em rolagens da sua técnica própria (aplicado na aba Técnica).'},
-  {id:'respiracao', n:'Disciplina de Respiração',   d:'Aumenta sua vida em 10 + CON.', qv:s=>10+s.CON},
+  {id:'respiracao', n:'Disciplina de Respiração',   d:'+6 de E.S e, no início de cada turno em combate, recupera 3 de E.S.', es:6},
   {id:'saudavel',   n:'Estilo de Vida Saudável',    d:'+15 de E.S.', es:15},
   {id:'leve',       n:'Corpo Leve',                 d:'+3,5 de Movimentação e +1 de acerto com AGI.', mov:3.5},
   {id:'pausa',      n:'Estágio de Pausa',           d:'Descanso curto funciona como descanso longo.'},
-  {id:'mentalInt',  n:'Treino Mental (INT)',        d:'Aumento de INT e +12 de Q.V.', inc:1, incAttr:'INT', qv:12},
-  {id:'mentalPre',  n:'Treino Mental (PRE)',        d:'Aumento de PRE e +15 de E.S.', inc:1, incAttr:'PRE', es:15},
+  {id:'mentalInt',  n:'Treino Mental (INT)',        d:'Aumento de INT e +8 de Q.V.', inc:1, incAttr:'INT', qv:8},
+  {id:'mentalPre',  n:'Treino Mental (PRE)',        d:'Aumento de PRE e +6 de E.S.', inc:1, incAttr:'PRE', es:6},
   {id:'musculo',    n:'Recuperar Músculo',          d:'Em combate, use a ação de movimento para se curar em 8 + CON.'},
   {id:'concreto',   n:'Bloquear Concreto',          d:'Ao receber um ataque, pode usar sua reação como contra-ataque.'},
   {id:'rua',        n:'Instinto de Rua',            d:'+1 de C.A e +1 de movimentação ao lutar dentro do seu próprio distrito.'},
@@ -2943,6 +2967,7 @@ function celCriar(visivel){
   CEL.frame = f;
 }
 function celBotao(){
+  document.body.classList.toggle('cel-aberto', !!CEL.aberto);
   $('#celFab').setAttribute('aria-expanded', CEL.aberto ? 'true' : 'false');
   $('#celFab').setAttribute('aria-label', CEL.aberto ? 'Guardar o celular' : 'Abrir o celular');
 }
@@ -3231,6 +3256,7 @@ async function startShield(){
   setGmTab(GMTAB_LOADED ? GMTAB : (()=>{ GMTAB_LOADED = true; try{ return localStorage.getItem(GMTAB_KEY) || 'lutadores'; }catch(e){ return 'lutadores'; } })());
   try{ if(document.activeElement !== $('#gmNotes')) $('#gmNotes').value = localStorage.getItem(GM_NOTES) || ''; }catch(e){}
   if(!AUTH.mestre || !sb){ renderShield(); return; }
+  pingOwlbear();   // v3.8: luzinha "Owlbear conectado / fechado"
   const [f, p] = await Promise.all([
     sb.from('fichas').select('id,dono,dados,atualizado_em'),
     sb.from('perfis').select('id,nome'),
@@ -3289,11 +3315,13 @@ function fighterCard(r, npc){
     </div>
     <div class="f-dice">${ATTRS.map(a=>`<div>${a.k}<b class="${s.attrs[a.k]>6?'up':''}">d${s.attrs[a.k]}</b></div>`).join('')}</div>
     ${fx.length ? `<div class="f-fx">${fx.map(e=>`<span title="${esc(e.d)}">${e.n}</span>`).join('')}</div>` : ''}
-    ${npc ? `<div class="npc-quick">
-        <input class="box num-in nonneg" id="nq-${esc(id)}" type="text" inputmode="numeric" maxlength="5" placeholder="0" aria-label="Valor de vida">
-        <button class="btn sm danger" data-npc-hp="${esc(id)}" data-op="-">Dano</button>
-        <button class="btn sm green" data-npc-hp="${esc(id)}" data-op="+">Curar</button>
-      </div>` : ''}
+    ${/* v3.8: dano/cura rápidos também nas fichas dos jogadores, e gasto de E.S (Enter = dano) */''}
+    <div class="npc-quick">
+        <input class="box num-in nonneg" id="nq-${esc(id)}" data-nq="${esc(id)}" type="text" inputmode="numeric" maxlength="5" placeholder="0" aria-label="Valor para ${esc(s.info.nome || 'o lutador')}">
+        <button class="btn sm danger" data-npc-hp="${esc(id)}" data-op="-" title="Tira da Q.V (Enter)">Dano</button>
+        <button class="btn sm green" data-npc-hp="${esc(id)}" data-op="+" title="Soma na Q.V">Curar</button>
+        <button class="btn sm ghost" data-npc-hp="${esc(id)}" data-op="es" title="Tira da E.S">−E.S</button>
+      </div>
     <div class="f-org">
       ${npc ? `<label class="f-pasta" title="Pasta desta ficha"><span aria-hidden="true">📁</span><select data-npc-pasta="${esc(id)}" aria-label="Pasta de ${esc(s.info.nome || 'NPC')}">${opcoesPasta(kindOf(s), s.npc?.pasta || '')}</select></label>` : '<span></span>'}
       <span class="f-tok">
@@ -3314,6 +3342,13 @@ function fighterCard(r, npc){
 }
 function renderShield(){
   if(VIEW !== 'mestre') return;
+  // v3.8: uma ficha atualizada ao vivo redesenha o escudo; não perde o número que o mestre está digitando
+  const foco = document.activeElement?.matches?.('[data-nq]') ? {id:document.activeElement.dataset.nq, v:document.activeElement.value} : null;
+  renderShieldCore();
+  if(foco){ const i = document.getElementById('nq-' + foco.id); if(i){ i.value = foco.v; i.focus(); try{ i.setSelectionRange(foco.v.length, foco.v.length); }catch(e){} } }
+  try{ owlbearStatus(); }catch(e){}
+}
+function renderShieldCore(){
   const all = Object.keys(SHEETS);
   const players = all.filter(id=>!SHEETS[id].sheet.npc).map(rowFor)
     .sort((a,b)=> playerName(a.dono).localeCompare(playerName(b.dono), 'pt') || byName(a,b));
@@ -3326,7 +3361,8 @@ function renderShield(){
     <div class="stat"><div class="v">${accounts}</div><div class="l">Jogadores</div></div>
     <div class="stat ${down?'neg':''}"><div class="v">${down}</div><div class="l">Caídos</div></div>
     <div class="stat"><div class="v">${npcs.length}</div><div class="l">NPCs</div></div>
-    <span class="live ${LIVE?'':'off'}" style="align-self:center">${LIVE?'ao vivo':'conectando…'}</span>`;
+    <span class="live ${LIVE?'':'off'}" style="align-self:center">${LIVE?'ao vivo':'conectando…'}</span>
+    <span class="obr-st" id="obrStatus" title="Token no Owlbear, pop-ups e abertura precisam do Owlbear aberto por você (como mestre) com a extensão Gaengdan ligada"></span>`;
   $('#tcNpcs').textContent = npcs.length || '';
   if(!AUTH.mestre){ $('#fighters').innerHTML = '<div class="empty">Só o mestre vê esta página.</div>'; return; }
   if(SHIELD_ERR){ $('#fighters').innerHTML = `<div class="empty">${esc(SHIELD_ERR)}</div>`; return; }
@@ -3584,52 +3620,97 @@ async function baixarToken(id){
 }
 let TOK_CH = null, TOK_PRONTO = null;
 const TOK_ESPERA = new Map();
-/* mesmo nome de canal que a extensão calcula: código da conta do mestre (uid + e-mail), que os jogadores não sabem */
-async function nomeCanalTokens(){
-  const bytes = new TextEncoder().encode(`${AUTH.user.id}:${String(AUTH.user.email || '').toLowerCase()}`);
-  const h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))).map(b=>b.toString(16).padStart(2, '0')).join('');
-  return `gaengdan-tok-${h.slice(0, 32)}`;
-}
+/* v3.8: canal fixo "gaengdan-token". O Owlbear do mestre ouve sempre, mesmo sem login na extensão
+   (antes só ouvia com a extensão logada, e o botão dava "não respondeu"). Só aceita imagens da pasta tokens/. */
 function canalTokens(){
   if(TOK_PRONTO) return TOK_PRONTO;
-  TOK_PRONTO = nomeCanalTokens().then(nome=>new Promise((ok, nao)=>{
-    TOK_CH = sb.channel(nome, {config:{broadcast:{self:false}}});
+  TOK_PRONTO = new Promise((ok, nao)=>{
+    TOK_CH = sb.channel('gaengdan-token', {config:{broadcast:{self:false}}});
     TOK_CH.on('broadcast', {event:'ok'}, ({payload})=>{
       const p = payload || {}, w = TOK_ESPERA.get(p.pid); if(!w) return;
+      if(p.recebido){ clearTimeout(w.t); w.t = setTimeout(()=>{ TOK_ESPERA.delete(p.pid); toast('O Owlbear recebeu, mas não confirmou', 'Confira o mapa: o token deve estar no meio da tela.'); }, 15000); return; }
       clearTimeout(w.t); TOK_ESPERA.delete(p.pid);
       if(p.erro) toast('O Owlbear não colocou o token', p.erro);
       else toast(p.n > 1 ? `${p.n} tokens colocados no Owlbear` : `Token de ${w.nome} colocado no Owlbear`, 'Já ligado à ficha: vida, E.S e status aparecem no token.');
+    }).on('broadcast', {event:'pong'}, ({payload})=>{
+      OBR_VISTO = {em: Date.now(), cena: !!payload?.cena};
+      const w = OBR_PING.get(payload?.id); if(w){ OBR_PING.delete(payload.id); w(true); }
+      owlbearStatus();
     }).subscribe(st=>{
       if(st === 'SUBSCRIBED') ok(TOK_CH);
-      else if(st === 'CHANNEL_ERROR' || st === 'TIMED_OUT'){ TOK_PRONTO = null; nao(new Error('Sem conexão ao vivo com o servidor.')); }
+      else if(st === 'CHANNEL_ERROR' || st === 'TIMED_OUT'){ TOK_PRONTO = null; sb.removeChannel(TOK_CH); TOK_CH = null; nao(new Error('Sem conexão ao vivo com o servidor. Confira a internet e tente de novo.')); }
     });
-  }));
+  });
   return TOK_PRONTO;
 }
+/* o site pergunta ("ping") e a extensão do Owlbear do mestre responde ("pong") */
+let OBR_VISTO = null, OBR_CHECADO = false;
+const OBR_PING = new Map();
+async function pingOwlbear(espera = 1800){
+  try{
+    const ch = await canalTokens();
+    const id = Math.random().toString(36).slice(2);
+    const resp = new Promise(ok=>{ OBR_PING.set(id, ok); setTimeout(()=>{ if(OBR_PING.delete(id)) ok(false); }, espera); });
+    await ch.send({type:'broadcast', event:'ping', payload:{id}});
+    const r = await resp; OBR_CHECADO = true; owlbearStatus(); return r;
+  }catch(e){ return false; }
+}
+const owlbearDoMestreAberto = ()=> !!OBR_VISTO && Date.now() - OBR_VISTO.em < 45000;
+/* v3.8: luzinha no escudo: o Owlbear do mestre está aberto com a extensão? */
+function owlbearStatus(){
+  const el = document.getElementById('obrStatus'); if(!el) return;
+  if(!OBR_CHECADO && !OBR_VISTO){ el.className = 'obr-st'; el.textContent = ''; return; }
+  const on = owlbearDoMestreAberto();
+  el.className = 'obr-st ' + (on ? 'on' : 'off');
+  el.textContent = on ? (OBR_VISTO.cena ? 'Owlbear conectado' : 'Owlbear sem cena') : 'Owlbear fechado';
+}
+/* confere de tempos em tempos enquanto o escudo está aberto */
+setInterval(()=>{ if(VIEW === 'mestre' && AUTH.mestre && sb && document.visibilityState === 'visible') pingOwlbear(); }, 30000);
 async function tokensNoOwlbear(ids){
   if(!sb || !AUTH.mestre || !ids.length) return;
   toast(ids.length > 1 ? `Preparando ${ids.length} tokens…` : 'Preparando o token…', 'Recortando a foto e mandando para o Owlbear.');
+  let etapa = 'conectar';
   try{
+    const ch = await canalTokens();
+    // pergunta antes se o Owlbear do mestre está aberto (não sobe imagem à toa)
+    if(!(owlbearDoMestreAberto() || await pingOwlbear(1800))){
+      toast('O Owlbear do mestre não está aberto', 'Abra a sala no Owlbear como mestre, com a extensão Gaengdan ligada (não precisa logar nela). Se ela estiver desatualizada, dê F5. Ou use ⬇ para baixar o token e arrastar para o mapa.');
+      return;
+    }
+    etapa = 'desenhar';
     const itens = [];
     for(const id of ids.slice(0, 24)){
       const x = SHEETS[id]; if(!x) continue;
       const c = await desenharToken(x.sheet, 300, corDoToken(id, x.sheet));
-      const blob = await new Promise(r=>c.toBlob(r, 'image/png'));
+      const blob = await new Promise((ok, nao)=>{ try{ c.toBlob(b=> b ? ok(b) : nao(new Error('o navegador não gerou a imagem')), 'image/png'); }catch(err){ nao(err); } });
+      etapa = 'subir';
       const caminho = `tokens/${AUTH.user.id}/${id}-${Date.now().toString(36)}.png`;
       const up = await sb.storage.from('celular').upload(caminho, blob, {contentType:'image/png', cacheControl:'31536000', upsert:false});
       if(up.error) throw up.error;
-      itens.push({ficha:id, nome:(x.sheet.info?.nome || 'Token').slice(0, 60), url: sb.storage.from('celular').getPublicUrl(caminho).data.publicUrl});
+      const d = x.sheet, fx = d.fx && typeof d.fx === 'object' ? Object.fromEntries(Object.entries(d.fx).filter(([,v])=>v)) : {};
+      itens.push({ficha:id, nome:(d.info?.nome || 'Token').slice(0, 60), url: sb.storage.from('celular').getPublicUrl(caminho).data.publicUrl,
+        // vida junto: o token já entra ligado à ficha mesmo se a extensão do mestre não estiver logada
+        dados:{qv:d.qv, es:d.es, last:{qv:d.last?.qv, es:d.last?.es}, info:{nome:String(d.info?.nome || '').slice(0,60)}, npc:!!d.npc, fx, cor:String(d.cor || ''), tcm:+d.tcm || 0}});
+      etapa = 'desenhar';
     }
-    const ch = await canalTokens();
+    if(!itens.length) return;
+    etapa = 'mandar';
     const pid = Math.random().toString(36).slice(2);
     const nome = itens[0]?.nome || 'token';
     TOK_ESPERA.set(pid, {nome, t: setTimeout(()=>{
       TOK_ESPERA.delete(pid);
-      toast('O Owlbear não respondeu', 'Abra a sala no Owlbear, com a extensão Gaengdan ligada e você entrando como mestre (mesma conta do site). Se preferir, use ⬇ para baixar o token e arraste para o mapa.');
-    }, 9000)});
-    await ch.send({type:'broadcast', event:'token', payload:{pid, itens}});
+      toast('O Owlbear não respondeu', 'O Owlbear está aberto, mas não colocou o token. Abra uma cena e tente de novo, ou use ⬇ para baixar e arrastar para o mapa.');
+    }, 12000)});
+    const r = await ch.send({type:'broadcast', event:'token', payload:{pid, itens}});
+    if(r !== 'ok'){ clearTimeout(TOK_ESPERA.get(pid)?.t); TOK_ESPERA.delete(pid); throw new Error('a mensagem não saiu (' + r + ')'); }
   }catch(e){
-    toast('Não deu para mandar o token', /bucket|row-level|security/i.test(String(e.message || e)) ? 'Falta rodar o supabase/schema-6.sql (espaço de imagens do celular).' : traduz(e));
+    const m = String(e?.message || e);
+    const dica = etapa === 'subir' && /row-level|security|bucket not found/i.test(m) ? 'Falta rodar o supabase/schema-6.sql (espaço de imagens do celular).'
+      : etapa === 'subir' && /exceeded|size/i.test(m) ? 'A imagem ficou grande demais para o espaço do Supabase.'
+      : etapa === 'desenhar' ? 'Não deu para recortar a foto desta ficha (' + traduz(e) + '). Troque a foto ou use ⬇ para baixar sem foto.'
+      : etapa === 'conectar' ? m
+      : traduz(e);
+    toast('Não deu para mandar o token', dica);
   }
 }
 document.addEventListener('click', e=>{
@@ -3743,7 +3824,7 @@ function calc(){
   add('qv', G*(2+A.CON), `Níveis subidos (${G} × (2+CON))`);
   add('es', 4*A.PRE + N, `4×PRE + Nível (${N})`);
   add('es', G*(1+A.PRE), `Níveis subidos (${G} × (1+PRE))`);
-  add('ca', A.CON + A.AGI, 'CON + AGI');
+  add('ca', Math.ceil((A.FOR + A.AGI) / 2), '(FOR + AGI) ÷ 2');
   add('mov', Math.floor((A.AGI + A.INT)/1.5), '(AGI + INT) / 1,5');
 
   const nQ = S.pcConv.filter(x=>x==='qv').length, nE = S.pcConv.filter(x=>x==='es').length;
@@ -3852,6 +3933,8 @@ function setTab(name){
   const sbody = document.getElementById('sheetBody'); if(sbody) sbody.scrollTop = 0;
   const tb = $('#tabs'), btn = tb.querySelector('.tab.on');
   if(btn) tb.scrollLeft = btn.offsetLeft - tb.clientWidth/2 + btn.offsetWidth/2;
+  // v3.8: no celular, trocar de aba lá embaixo volta para o começo da aba (antes ficava no meio do nada)
+  if(matchMedia('(max-width:760px)').matches && tb.getBoundingClientRect().top < 0) window.scrollTo({top: window.scrollY + tb.getBoundingClientRect().top - 60});
   try{ localStorage.setItem(TAB_KEY, name); }catch(e){}
 }
 function renderGang(){
@@ -4614,7 +4697,7 @@ async function aberturaEnviar(){
   if(!AB_OK){ toast('Ainda conectando', 'Espere um instante e aperte de novo.'); aberturaCanal(); return; }
   const r = await AB_CH.send({type:'broadcast', event:'tocar', payload:{em: Date.now()}});
   // Owlbear do mestre aberto: a abertura toca lá para ele (e para a sala); aqui não toca em dobro
-  const noOwlbear = Object.values(AB_CH.presenceState()).some(l=>l.some(p=>p.owlbear));
+  const noOwlbear = Object.values(AB_CH.presenceState()).some(l=>l.some(p=>p.owlbear)) || owlbearDoMestreAberto();   // v3.8: também pelo ping
   if(r !== 'ok') toast('Não foi possível avisar os jogadores', 'A abertura vai tocar só na sua tela.');
   else if(noOwlbear){ toast('Abertura tocando no Owlbear', 'Para você e para a sala. Quem está só no site vê por aqui.'); return; }
   aberturaTocar();
@@ -5315,13 +5398,24 @@ async function delNpc(id){
 }
 async function npcHp(id, op){
   const x = SHEETS[id], input = document.getElementById('nq-' + id); if(!x || !input) return;
-  const amt = Math.abs(parseInt(input.value) || 0); if(!amt) return;
-  const s = clone(x.raw), d = calcFor(merge(blank(), clone(s)));
-  s.qv = clamp((s.qv ?? d.qvMax) + (op === '+' ? amt : -amt), 0, d.qvMax);
+  const amt = Math.abs(parseInt(input.value) || 0); if(!amt){ input.focus(); return; }
+  // v3.8: lê a versão mais nova antes de gravar (o jogador pode ter mudado a ficha agora há pouco)
+  let base = x.raw;
+  if(sb){ const {data} = await sb.from('fichas').select('dados').eq('id', id).maybeSingle(); if(data?.dados) base = data.dados; }
+  const s = clone(base), d = calcFor(merge(blank(), clone(s)));
+  const nome = s.info?.nome || 'o lutador';
+  if(op === 'es'){ s.es = clamp((s.es ?? d.esMax) - amt, 0, d.esMax); }
+  else s.qv = clamp((s.qv ?? d.qvMax) + (op === '+' ? amt : -amt), 0, d.qvMax);
   setSheet({id, dono:x.dono, dados:s, atualizado_em:new Date().toISOString()}); renderShield();
   const {error} = await sb.from('fichas').update({dados:s}).eq('id', id);
-  if(error) toast('Não salvou', traduz(error)); else avisarVida(id, s);
+  if(error){ toast('Não salvou', traduz(error)); return; }
+  avisarVida(id, s);
+  toast(op === 'es' ? `${nome}: −${amt} E.S` : op === '+' ? `${nome}: +${amt} Q.V` : `${nome}: −${amt} Q.V`, op === 'es' ? `E.S agora ${s.es} / ${d.esMax}` : `Q.V agora ${s.qv} / ${d.qvMax}`);
 }
+document.addEventListener('keydown', e=>{
+  const i = e.target.closest?.('[data-nq]'); if(!i || e.key !== 'Enter') return;
+  e.preventDefault(); npcHp(i.dataset.nq, e.shiftKey ? '+' : '-');
+});
 function armOrRun(btn, fn){
   if(btn.dataset.armed){ fn(); return; }
   btn.dataset.armed = '1'; const old = btn.textContent; btn.textContent = 'Confirmar?'; btn.classList.add('danger');
@@ -6122,7 +6216,9 @@ function setVideo(file){
   if(MEDIA.vid) URL.revokeObjectURL(MEDIA.vid.url);
   MEDIA.vid = {blob:file, url:URL.createObjectURL(file), name:file.name || 'vídeo', size:file.size, ext:extOf(file.type, file.name) === 'bin' ? ({'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'})[file.type] || 'mp4' : extOf(file.type, file.name)};
   const l = document.getElementById('popVidLink'); if(l) l.value = '';
-  popMsg(''); renderMedia();
+  // v3.8: .mov quase nunca abre no Chrome/Firefox dos jogadores
+  popMsg(/quicktime|\.mov$/i.test(file.type + ' ' + (file.name || '')) ? 'Atenção: vídeo .MOV (do iPhone) não abre na maioria dos navegadores. Se puder, converta para MP4 antes de mandar.' : '', /quicktime|\.mov$/i.test(file.type + ' ' + (file.name || '')) ? 'err' : '');
+  renderMedia();
 }
 function clearMedia(which){
   for(const k of which ? [which] : ['img','aud','vid']){ if(MEDIA[k]) URL.revokeObjectURL(MEDIA[k].url); MEDIA[k] = null; }
@@ -6187,6 +6283,7 @@ async function sendPopup(){
     if(p.cinematica) row.cinematica = true;
     const {data, error} = await sb.from('avisos').insert(row).select().single();
     if(error) throw error;
+    avisoParaOwlbear(data);
     if(!AVISOS.some(x=>x.id === data.id)) AVISOS.unshift(data);
     renderSent();
     popMsg(`${p.cinematica ? 'Cinemática enviada' : 'Enviado'} para ${p.para ? (PERFIS[p.para] || 'o jogador') : 'todos os jogadores'}.`, 'ok');
@@ -6198,6 +6295,15 @@ async function sendPopup(){
   }finally{ btn.disabled = false; }
 }
 
+/* v3.8: o pop-up também vai pelo canal "gaengdan-aviso". O Owlbear do mestre repassa para a sala
+   mesmo sem estar logado na extensão (antes só repassava logado, e muita gente ficava sem ver). */
+let AV_CH = null;
+function avisoParaOwlbear(row){
+  if(!sb || !AUTH.mestre || !row) return;
+  if(!AV_CH){ AV_CH = sb.channel('gaengdan-aviso', {config:{broadcast:{self:false}}}); AV_CH.subscribe(); }
+  const mandar = (n = 0)=> AV_CH.send({type:'broadcast', event:'aviso', payload:row}).then(r=>{ if(r !== 'ok' && n < 3) setTimeout(()=>mandar(n + 1), 800); }).catch(()=>{});
+  mandar();
+}
 /* vídeo dentro de uma caixa (pop-up ou cinemática) */
 function putVideo(box, src, auto, onEnd){
   box.innerHTML = '';
@@ -6209,10 +6315,18 @@ function putVideo(box, src, auto, onEnd){
   const v = document.createElement('video');
   v.src = src; v.controls = true; v.playsInline = true; v.preload = 'auto';
   if(onEnd) v.addEventListener('ended', onEnd);
+  // v3.8: formato que o navegador não abre (ex.: .mov no Chrome/Firefox) mostra um aviso com link, em vez de tela preta
+  v.addEventListener('error', ()=>{
+    box.classList.add('vid-erro');
+    box.innerHTML = `<p>Este navegador não conseguiu abrir o vídeo aqui.</p><a class="btn" href="${esc(src)}" target="_blank" rel="noopener">Abrir o vídeo numa aba nova</a>`;
+  }, {once:true});
+  box.classList.remove('vid-erro');
   box.appendChild(v);
   if(auto) v.play().catch(()=>{
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'vid-play'; b.textContent = '▶ Assistir';
-    b.onclick = ()=>{ v.play(); b.remove(); }; box.appendChild(b);
+    // som automático bloqueado: toca mudo e oferece o som
+    v.muted = true; v.play().catch(()=>{});
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'vid-play'; b.textContent = '🔊 Assistir com som';
+    b.onclick = ()=>{ v.muted = false; v.currentTime = 0; v.play().catch(()=>{}); b.remove(); }; box.appendChild(b);
   });
 }
 function stopVideos(){
@@ -6698,7 +6812,7 @@ async function enviarPlantao(n){
   plantaoCanal();
   const p = {titulo:String(n.titulo||'').slice(0,140), texto:String(n.texto||'').slice(0,600), distrito:n.distrito ? TENKAWA[n.distrito-1]?.d : ''};
   await PL_CH.send({type:'broadcast', event:'plantao', payload:p}).catch(()=>{});
-  const noOwlbear = AB_CH && Object.values(AB_CH.presenceState()).some(l=>l.some(x=>x.owlbear));
+  const noOwlbear = (AB_CH && Object.values(AB_CH.presenceState()).some(l=>l.some(x=>x.owlbear))) || owlbearDoMestreAberto();
   if(noOwlbear) toast('Plantão no ar no Owlbear', 'Para você e para a sala. Quem está só no site vê por aqui.');
   else plantaoTocar(p);
 }
