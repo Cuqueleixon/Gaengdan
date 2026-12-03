@@ -795,13 +795,15 @@ table{border-collapse:collapse; width:100%}
   <div class="sec grow">
     <h3 class="h3">Passo 1 · Conceito</h3>
     <p>Dê um nome que diga algo sobre quem usa a técnica e escolha o seu <b>tipo</b>. O tipo define o que ela faz em combate:</p>
-    <div class="grid3 cards">
+    <div class="grid3 cards" style="grid-template-columns:repeat(4,1fr)" data-fit>
       <div class="card ttype"><span class="nm">Ataque</span><p>Causa dano direto no alvo.</p></div>
       <div class="card ttype"><span class="nm">Reação</span><p>Usada quando você é atacado: reduz o dano ou revida.</p></div>
       <div class="card ttype"><span class="nm">Manobra</span><p>Teste contra o alvo: derruba, agarra, desarma. Os dados escolhidos são <b>somados</b>.</p></div>
       <div class="card ttype"><span class="nm">Técnica</span><p>Efeito especial ou preparo para o próximo golpe.</p></div>
       <div class="card ttype"><span class="nm">Sustentada</span><p>Fica ativa por vários turnos.</p></div>
       <div class="card ttype"><span class="nm">Passiva</span><p>Sempre ativa, sem rolagem e sem gasto de E.S.</p></div>
+      <div class="card ttype"><span class="nm">Buffer</span><p>Turbina outra habilidade: mais dano, dado extra ou menos E.S.</p></div>
+      <div class="card ttype"><span class="nm">Transformação</span><p>Muda sua forma por alguns turnos: +C.A, +movimento e +dano. Cobra um preço quando acaba.</p></div>
     </div>
   </div>
 </section>
@@ -923,7 +925,7 @@ table{border-collapse:collapse; width:100%}
     <div class="blank cards">
       <div class="bl-name"><span class="lbl">Nome da técnica</span></div>
       <div class="bl-row">
-        <div><span class="lbl">Tipo</span><span class="opts">Ataque · Reação · Manobra · Técnica · Sustentada · Passiva</span></div>
+        <div><span class="lbl">Tipo</span><span class="opts">Ataque · Reação · Manobra · Técnica · Sustentada · Passiva · Buffer · Transformação</span></div>
         <div><span class="lbl">Faixa</span></div>
         <div><span class="lbl">Nível</span><span class="pips"><i></i><i></i><i></i><i></i><i></i></span></div>
       </div>
