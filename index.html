@@ -563,7 +563,7 @@ body{
 }
 .tbl .bd{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; vertical-align:-1px}
 .vital .lbl{margin-bottom:6px}
-body.ro #sheetView :is(.bonus-box,.stepper,.vital-ctrl,.xp-row,.adder,#btnNewCombat,#btnTick,#btnClearFx,.move-f .btn,.x,[data-tuse],[data-tbuff],[data-watk],[data-cuse-item],.counter .btn){display:none !important}
+body.ro #sheetView :is(.bonus-box,.stepper,.vital-ctrl,.xp-row,.adder,#btnNewCombat,#btnTick,#btnClearFx,.move-f .btn,.x,[data-tuse],[data-tbuff],[data-tturno],[data-watk],[data-cuse-item],.counter .btn){display:none !important}
 body.ro #sheetView :is(input,select,textarea,.tok,.pip,.chip,.photo){pointer-events:none}
 
 /* ---------- ESCUDO DO MESTRE ---------- */
@@ -1272,6 +1272,15 @@ body.modal-open{overflow:hidden}
 .dsel:focus-visible{outline:2px solid var(--yellow); outline-offset:2px}
 /* buffer ligado */
 .tecmove.buff-ligado{border-color:rgba(255,159,67,.65); box-shadow:inset 3px 0 0 #ff9f43}
+.badge.X{color:#c77dff; border-color:rgba(199,125,255,.55)}
+.tecmove.transf-ligada{border-color:rgba(199,125,255,.7); box-shadow:inset 3px 0 0 #c77dff, 0 0 18px rgba(199,125,255,.18)}
+.tecmove.transf-ligada .buff-st.on b{color:#c77dff}
+.tecmove .tec-acts{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
+.sheet.transformado > .hero{box-shadow:inset 0 3px 0 #c77dff, inset 0 -40px 60px -40px rgba(199,125,255,.25)}
+.sheet.transformado .hero-pic{outline:2px solid #c77dff; outline-offset:2px; animation:transfPulso 2.4s ease-in-out infinite}
+.transf-tag{color:#e0b3ff !important; border-color:rgba(199,125,255,.6) !important; background:rgba(199,125,255,.12) !important}
+@keyframes transfPulso{50%{outline-color:rgba(199,125,255,.35); box-shadow:0 0 18px rgba(199,125,255,.45)}}
+@media (prefers-reduced-motion:reduce){.sheet.transformado .hero-pic{animation:none}}
 .buff-st b{color:var(--ink-3)}
 .buff-st.on b{color:#ff9f43}
 
@@ -1865,7 +1874,54 @@ body.com-cel .toast{bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
 @media (max-width:760px) and (pointer:coarse){
   input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select{font-size:16px !important}
   .btn{min-height:38px}
-}</style>
+}
+
+/* =====================================================================
+   v3.9 · POLIMENTO VISUAL
+   ===================================================================== */
+:root{--ink-3:#8f8f8a}
+/* barras de Q.V/E.S do topo: em telas de notebook (até 820px de altura) ficavam com 10px e o número espremido */
+.sheet .hero .bar{height:20px}
+.sheet .hero .bar .bar-num{font-size:13px}
+@media (max-height:820px) and (min-width:761px){ .sheet .hero .bar{height:18px} .sheet .hero .bar .bar-num{font-size:12.5px} }
+@media (max-width:760px){ .sheet .hero .bar{height:18px} }
+.hero .bar i{transition:width .35s cubic-bezier(.2,.7,.2,1)}
+/* cantos e respiro */
+.card, .panel{border-radius:6px}
+.hero-stats .stat, .hv-btn, .tab, .gtab{border-radius:4px}
+.btn{border-radius:4px}
+@media (min-width:761px){ .sheet{border-radius:10px} .sheet > .hero{border-radius:10px 10px 0 0} }
+.sheet-body .card{border-color:#232323}
+/* abas laterais mais legíveis */
+.sheet > .tabs .tab{color:#a3a39e}
+.sheet > .tabs .tab:hover, .sheet > .tabs .tab.on{color:var(--ink)}
+.sheet-body::-webkit-scrollbar-thumb{background:#363636}
+/* foco por teclado sempre visível */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible{outline:2px solid var(--yellow); outline-offset:2px}
+@media (prefers-reduced-motion:reduce){ .hero .bar i{transition:none} }
+
+/* topo: botão "Ir para o Owlbear" (aparece quando o mestre grava o link da sala) */
+.obr-go{display:inline-flex; align-items:center; gap:6px; margin-right:12px; padding:6px 13px; border:1px solid rgba(245,196,0,.55); border-radius:999px;
+  background:rgba(245,196,0,.07); color:var(--yellow); font-weight:700; font-size:13px; letter-spacing:.05em; text-decoration:none; white-space:nowrap;
+  transition:background .15s, color .15s, transform .1s}
+.obr-go:hover{background:var(--yellow); color:#0a0a0a}
+.obr-go:active{transform:translateY(1px)}
+@media (max-width:560px){
+  .obr-go{padding:6px 9px; margin-right:6px} .obr-go span{display:none}
+  .topbar .brand .hangul, .topbar .brand .ver{display:none}
+  .top-right .saved{font-size:11px; max-width:96px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+}
+/* escudo: onde o mestre cola o link da sala */
+.obr-cfg{margin-top:8px; font-size:13px}
+.obr-cfg summary{cursor:pointer; color:var(--ink-2); list-style:none}
+.obr-cfg summary::-webkit-details-marker{display:none}
+.obr-cfg summary:hover{color:var(--yellow)}
+.obr-cfg[open]{padding:10px 12px; background:#111; border:1px solid var(--line); border-radius:6px; width:min(440px, 100%)}
+.obr-cfg .hint{margin:6px 0 8px; font-size:12.5px; color:var(--ink-3); line-height:1.45}
+.obr-cfg-row{display:flex; gap:6px}
+.obr-cfg-row .in{flex:1; min-width:0}
+#obrSalaMsg{display:block; margin-top:6px; color:var(--ink-2)}
+</style>
 <div class="grain" aria-hidden="true"></div>
 <button class="cel-fab" id="celFab" hidden aria-expanded="false" aria-label="Abrir o celular" title="Celular: conversas entre personagens">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 1.5h8A2.5 2.5 0 0 1 18.5 4v16a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 20V4A2.5 2.5 0 0 1 8 1.5Zm0 2a.5.5 0 0 0-.5.5v7h9V4a.5.5 0 0 0-.5-.5H8Zm-.5 9.5v7c0 .28.22.5.5.5h8a.5.5 0 0 0 .5-.5v-7h-9Zm1.5 1.5h1.6v1.4H9V14.5Zm2.7 0h1.6v1.4h-1.6V14.5Zm2.7 0H16v1.4h-1.6V14.5ZM9 17h1.6v1.4H9V17Zm2.7 0h1.6v1.4h-1.6V17Zm2.7 0H16v1.4h-1.6V17ZM10 5.5h4V6.6h-4V5.5Z"/></svg>
@@ -1875,9 +1931,10 @@ body.com-cel .toast{bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
 <header class="topbar">
   <div class="brand">
     <div class="logo">GAENG<b>DAN</b></div>
-    <span class="hangul" aria-hidden="true">갱단</span><span class="ver" title="Versão da ficha">v3.8</span>
+    <span class="hangul" aria-hidden="true">갱단</span><span class="ver" title="Versão da ficha">v3.9</span>
     <span class="tagline">Tenkawa, 1994</span>
   </div>
+  <a class="obr-go" id="btnOwlbear" href="#" target="_blank" rel="noopener" hidden title="Abre a sala da mesa no Owlbear Rodeo numa aba nova">🎲 <span>Ir para o Owlbear</span></a>
   <nav class="nav" aria-label="Seções">
     <button class="navbtn" data-nav="inicio">Início</button>
     <button class="navbtn" data-nav="ficha" id="navFicha" hidden>Minha ficha</button>
@@ -2169,6 +2226,15 @@ body.com-cel .toast{bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
     <div class="ab-wrap">
       <button class="btn red" id="btnAbertura" type="button" title="Toca a abertura na tela de todos que estão com o site aberto">▶ Tocar abertura para a mesa</button>
       <small id="abQuem" aria-live="polite"></small>
+      <details class="obr-cfg" id="obrCfg">
+        <summary>🎲 Link da sala do Owlbear</summary>
+        <p class="hint">Abra a sala no Owlbear, copie o endereço da barra do navegador e cole aqui. Todo mundo no site ganha o botão <b>Ir para o Owlbear</b> no topo.</p>
+        <div class="obr-cfg-row">
+          <input class="in" id="obrSalaIn" type="url" inputmode="url" maxlength="500" placeholder="https://www.owlbear.rodeo/room/…" aria-label="Endereço da sala do Owlbear">
+          <button class="btn sm" id="obrSalaSave" type="button">Salvar</button>
+        </div>
+        <small id="obrSalaMsg" aria-live="polite"></small>
+      </details>
     </div>
   </div>
 
@@ -2778,7 +2844,7 @@ function findEquip(n){ return Object.values(EQUIP).flat().find(e=>e.n === n); }
 /* regra opcional de carga: 4 + FOR÷2 itens; consumíveis do mesmo tipo contam como um */
 function cargaMax(){ return 4 + Math.floor(S.attrs.FOR / 2); }
 function cargaAtual(){ return S.armas.length + (S.equip || []).length + S.cons.filter(c=>(+c.qtd || 0) > 0).length; }
-const KIND = {A:'Ataque', R:'Reação', P:'Passiva', S:'Sustentada', T:'Manobra', B:'Técnica', F:'Buffer'};
+const KIND = {A:'Ataque', R:'Reação', P:'Passiva', S:'Sustentada', T:'Manobra', B:'Técnica', F:'Buffer', X:'Transformação'};
 const MODE = {HR:'maior dado', AR:'soma dos dados', LR:'menor dado'};
 const ACTIONS = [{n:'Movimento',i:'→'},{n:'Combate',i:'✕'},{n:'Bloqueio',i:'▣'},{n:'Contra-ataque',i:'↺'}];
 
@@ -3302,6 +3368,7 @@ function fighterCard(r, npc){
       <span class="badge"><span class="dot" style="background:${b.c}"></span>${b.n} · nv ${s.lvl}</span>
       ${C && s.classe ? `<span class="badge">${esc(C.n)}</span>` : ''}
       ${st ? `<span class="badge A">${esc(st.n)}</span>` : ''}
+      ${(()=>{ const tx = (s.tecs || []).find(t=>t && t.tipo === 'X' && t.ativo); return tx ? `<span class="badge X transf-tag">⚡ ${esc(tx.nome || 'Transformado')}${+tx.turnos ? ` · ${+tx.turnos}t` : ''}</span>` : ''; })()}
     </div>
     <div class="f-vit">
       <div class="f-vrow"><span>Q.V</span><div class="bar qv"><i style="width:${pct(qv,d.qvMax)}%"></i></div><span>${qv} / ${d.qvMax}</span></div>
@@ -3842,6 +3909,7 @@ function calc(){
   add('qv', +S.bonus.qv||0, 'Bônus manual'); add('es', +S.bonus.es||0, 'Bônus manual');
   add('ca', +S.bonus.ca||0, 'Bônus manual'); add('mov', +S.bonus.mov||0, 'Bônus manual');
   for(const e of EFFECTS){ if(!S.fx[e.id]) continue; add('ca', e.ca, e.n); add('mov', e.mov, e.n); add('es', e.esMax, e.n); }
+  const tx = transfAtiva(); if(tx){ add('ca', +tx.xCA||0, `Transformação: ${tx.nome || 'sem nome'}`); add('mov', +tx.xMov||0, `Transformação: ${tx.nome || 'sem nome'}`); }
 
   for(const it of (S.equip || [])){ const r = findEquip(it.nome); if(r){ add('ca', r.ca, it.nome); add('mov', r.mov, it.nome); } }
   if(S.carga){ const ex = cargaAtual() - cargaMax(); if(ex > 0) add('mov', -ex, `Carga acima do limite (${ex})`); }  const sum = k => bd[k].reduce((a,[,v])=>a+v, 0);
@@ -3913,7 +3981,9 @@ function renderHero(){
   const b = BELTS[S.belt] || BELTS[0], C = CLASSES[S.classe], st = STYLES[S.estilo];
   $('#heroTags').innerHTML = `<span class="badge"><span class="dot" style="background:${b.c}"></span>Faixa ${b.n} · nv ${S.lvl}</span>`
     + (S.classe && C ? `<span class="badge">${esc(C.n)}</span>` : '')
-    + (st ? `<span class="badge A">${esc(st.n)}</span>` : '');
+    + (st ? `<span class="badge A">${esc(st.n)}</span>` : '')
+    + (transfAtiva() ? `<span class="badge X transf-tag" data-tip="${esc(resumoTransf(transfAtiva()))}">⚡ ${esc(transfAtiva().nome || 'Transformado')}${+transfAtiva().turnos ? ` · ${+transfAtiva().turnos} turno${+transfAtiva().turnos > 1 ? 's' : ''}` : ''}</span>` : '');
+  $('.sheet')?.classList.toggle('transformado', !!transfAtiva());
   $('#heroPic').innerHTML = S.photo ? `<img src="${esc(S.photo)}" alt="">` : esc(nome.trim().charAt(0).toUpperCase() || '?');
   const fx = EFFECTS.filter(e=>S.fx[e.id]);
   $('#heroFx').innerHTML = fx.map(e=>`<span data-tip="${esc(e.d)}">${e.n}</span>`).join('');
@@ -4188,7 +4258,66 @@ const TEC_TIPOS = [
   ['S','Sustentada','Fica ativa por vários turnos.'],
   ['P','Passiva','Sempre ativa, sem rolagem.'],
   ['F','Buffer','Turbina outra habilidade: mais dano, dado extra ou menos E.S.'],
+  ['X','Transformação','Muda sua forma por alguns turnos: mais C.A, movimento e dano.'],
 ];
+/* ---------- Transformação: forma especial que dura alguns turnos ---------- */
+const TRANSF_FIM = [
+  ['nada','Nada','Volta ao normal sem custo extra.'],
+  ['cansado','Fica Cansado','−5 de E.S máxima até o fim da luta.'],
+  ['enfraquecido','Fica Enfraquecido','−6 de dano por 2 turnos.'],
+  ['es','Perde o E.S','O E.S que sobrou vai a zero.'],
+  ['qv','Perde metade da Q.V','A Q.V atual cai pela metade.'],
+];
+/* function (não const): calc() e o topo da ficha chamam antes deste trecho rodar */
+function transfAtiva(){ return (S.tecs || []).find(t => t && t.tipo === 'X' && t.ativo) || null; }
+function resumoTransf(t){
+  const p = [], ehDadoLivre = k => /^d\d+$/.test(String(k)), faceOf = k => ehDadoLivre(k) ? +String(k).slice(1) : (S.attrs[k] || 6);
+  if(+t.xCA) p.push(`+${+t.xCA} C.A`);
+  if(+t.xMov) p.push(`+${+t.xMov} movimento`);
+  if(+t.xDano) p.push(`+${+t.xDano} de dano`);
+  if(t.xDado) p.push(`+${ehDadoLivre(t.xDado) ? t.xDado : `d${t.xDado} (d${faceOf(t.xDado)})`} no dano`);
+  if(+t.xQV) p.push(`recupera ${+t.xQV} Q.V ao transformar`);
+  return p.join(' · ') || 'sem bônus (só o efeito)';
+}
+function duracaoTransf(t){
+  const d = +t.xDur||0;
+  return (d ? `${d} turno${d > 1 ? 's' : ''}` : 'até desfazer') + (+t.xManut ? ` · ${+t.xManut} E.S por turno` : '');
+}
+function transformar(i){
+  const t = normTec(S.tecs[i]); if(!t || t.tipo !== 'X') return;
+  if(t.ativo){ fimTransf(i, 'Você desfez a transformação.'); return; }
+  const g = +t.gasto||0, nome = t.nome || 'Transformação';
+  if(g > S.es){ toast('E.S insuficiente', `${nome} custa ${g} E.S para transformar — você tem ${S.es}.`); return; }
+  S.tecs.forEach((o,j) => { if(j !== i && o && o.tipo === 'X' && o.ativo){ o.ativo = false; o.turnos = 0; } });   // uma forma por vez
+  S.es -= g; t.ativo = true; t.turnos = +t.xDur||0;
+  if(+t.xQV){ calc(); S.qv = Math.min(D.qvMax, S.qv + (+t.xQV)); }
+  if((+t.nivel || 1) >= 3) golpeEspecial(nome, +t.nivel);
+  save(); renderAll();
+  toast(`⚡ ${nome}${g ? ` · −${g} E.S` : ''}`, `${resumoTransf(t)} · ${duracaoTransf(t)}`);
+  log(`⚡ ${nome}`, `Transformou: ${resumoTransf(t)} (${duracaoTransf(t)})${g ? ` · −${g} E.S` : ''}`, null);
+}
+/* "Passar turno": desconta a manutenção e o contador; no fim, volta ao normal */
+function turnoTransf(i){
+  const t = normTec(S.tecs[i]); if(!t || t.tipo !== 'X' || !t.ativo) return;
+  const m = +t.xManut||0, nome = t.nome || 'Transformação';
+  if(m > S.es){ fimTransf(i, `Sem E.S para manter (precisa de ${m}).`); return; }
+  S.es -= m;
+  if(+t.xDur){ t.turnos = Math.max(0, (+t.turnos||0) - 1); if(!t.turnos){ fimTransf(i, 'Acabou a duração.'); return; } }
+  save(); renderAll();
+  toast(`${nome}${m ? ` · −${m} E.S` : ''}`, +t.xDur ? `Faltam ${t.turnos} turno${t.turnos > 1 ? 's' : ''}.` : 'Continua transformado.');
+}
+function fimTransf(i, motivo){
+  const t = normTec(S.tecs[i]); if(!t) return;
+  const nome = t.nome || 'Transformação';
+  t.ativo = false; t.turnos = 0;
+  let extra = '';
+  if(t.xFim === 'cansado' || t.xFim === 'enfraquecido'){ S.fx[t.xFim] = true; extra = ` Ficou ${t.xFim === 'cansado' ? 'Cansado' : 'Enfraquecido'}.`; }
+  else if(t.xFim === 'es'){ S.es = 0; extra = ' O E.S foi a zero.'; }
+  else if(t.xFim === 'qv'){ S.qv = Math.floor(S.qv / 2); extra = ' A Q.V caiu pela metade.'; }
+  save(); renderAll();
+  toast(`${nome} acabou`, motivo + extra);
+  log(`${nome} acabou`, motivo + extra, null);
+}
 /* dados das técnicas: atributo (FOR = dado de FOR) ou dado solto (d4…d20); pode repetir */
 const DADOS_LIVRES = [4,6,8,10,12,20];
 const MAX_DADOS_TEC = 5;
@@ -4275,14 +4404,16 @@ function normTec(t){
   if(!Array.isArray(t.dados)) t.dados = t.rolagem ? [] : ['FOR','AGI'];
   if(t.modo === undefined) t.modo = 'HR';
   for(const [k,v] of [['mult',1],['fixo',0],['slm',0],['hits',1],['crit',''],['nivel',1],['gasto',0],['desc',''],['rolagem',''],['nome',''],
-    ['bAlvo','todos'],['bDano',0],['bNivel',0],['bDado',''],['bMult',1],['bCusto',0],['bAtiv','ativar'],['ativo',false]])
+    ['bAlvo','todos'],['bDano',0],['bNivel',0],['bDado',''],['bMult',1],['bCusto',0],['bAtiv','ativar'],['ativo',false],
+    ['xCA',2],['xMov',2],['xDano',4],['xDado',''],['xQV',0],['xDur',3],['xManut',0],['xFim','cansado'],['turnos',0]])
     if(t[k] === undefined || t[k] === null) t[k] = v;
   return t;
 }
-const tecPattern = t => t.tipo !== 'F' && t.dados.length ? {dice:t.dados, mode:t.modo, mult:+t.mult||1, flat:+t.fixo||0, slm:+t.slm||0} : null;
+const tecPattern = t => t.tipo !== 'F' && t.tipo !== 'X' && t.dados.length ? {dice:t.dados, mode:t.modo, mult:+t.mult||1, flat:+t.fixo||0, slm:+t.slm||0} : null;
 function tecFormula(t){
   const sl = Math.max(1, +t.nivel||1);
   if(t.tipo === 'F') return `<b>TURBINA</b>${esc(nomeAlvo(t.bAlvo))}`;
+  if(t.tipo === 'X') return `<b>FORMA</b>${esc(resumoTransf(t))}`;
   if(t.tipo === 'P') return '<b>PASSIVA</b>sempre ativa';
   if(t.rolagem) return `<b>DANO</b>${esc(t.rolagem)} <span class="muted">· fórmula livre</span>`;
   const p = tecPattern(t);
@@ -4308,18 +4439,29 @@ function tecCard(t, i, leal, preview){
     : `<button class="pip sq ${j<sl?'on':''}" data-tecsl="${i}" data-v="${j+1}" aria-label="Nível ${j+1}"></button>`).join('');
   const stats = [];
   const buff = t.tipo === 'F', ligado = buff && buffAtivo(t);
-  if(+t.gasto && !(buff && t.bAtiv === 'passivo')) stats.push(`<span><b>${buff ? 'PARA LIGAR' : 'GASTO'}</b>${+t.gasto} E.S</span>`);
+  const transf = t.tipo === 'X', forma = transf && !!t.ativo && !preview;
+  if(+t.gasto && !(buff && t.bAtiv === 'passivo')) stats.push(`<span><b>${buff ? 'PARA LIGAR' : transf ? 'PARA TRANSFORMAR' : 'GASTO'}</b>${+t.gasto} E.S</span>`);
   stats.push(`<span class="dmg">${tecFormula(t)}</span>`);
+  if(transf){
+    stats.push(`<span><b>DURAÇÃO</b>${esc(duracaoTransf(t))}</span>`);
+    const fim = TRANSF_FIM.find(f=>f[0] === t.xFim);
+    if(fim && fim[0] !== 'nada') stats.push(`<span><b>DEPOIS</b>${esc(fim[1])}</span>`);
+    stats.push(`<span class="buff-st${forma ? ' on' : ''}"><b>${forma ? 'TRANSFORMADO' : 'FORMA NORMAL'}</b>${forma && +t.xDur ? `${+t.turnos} turno${+t.turnos > 1 ? 's' : ''} restante${+t.turnos > 1 ? 's' : ''}` : ''}</span>`);
+  }
   if(buff){
     stats.push(`<span><b>BUFF</b>${esc(resumoBuff(t))}</span>`);
     stats.push(`<span class="buff-st${ligado ? ' on' : ''}"><b>${t.bAtiv === 'passivo' ? 'SEMPRE ATIVO' : ligado ? 'LIGADO' : 'DESLIGADO'}</b>${t.bAtiv === 'proximo' ? 'só no próximo uso' : t.bAtiv === 'ativar' ? 'até desligar' : ''}</span>`);
   }
-  if(t.crit && t.tipo !== 'T' && t.tipo !== 'P' && !buff) stats.push(`<span><b>CRÍTICO</b>${esc(t.crit)}</span>`);
-  if(leal && t.tipo !== 'P' && !buff) stats.push('<span><b>LEALDADE</b>+2</span>');
-  const acao = buff
+  if(t.crit && t.tipo !== 'T' && t.tipo !== 'P' && !buff && !transf) stats.push(`<span><b>CRÍTICO</b>${esc(t.crit)}</span>`);
+  if(leal && t.tipo !== 'P' && !buff && !transf) stats.push('<span><b>LEALDADE</b>+2</span>');
+  const acao = transf
+    ? (forma
+      ? `<button class="btn sm" data-tturno="${i}" title="Desconta a manutenção e 1 turno da duração">Passar turno</button><button class="btn sm ghost" data-tuse="${i}">Desfazer</button>`
+      : `<button class="btn sm red" data-tuse="${i}">⚡ Transformar${+t.gasto ? ` (−${+t.gasto} E.S)` : ''}</button>`)
+    : buff
     ? (t.bAtiv === 'passivo' ? '' : `<button class="btn sm ${ligado ? 'ghost' : 'red'}" data-tbuff="${i}">${ligado ? 'Desligar' : `Ligar${+t.gasto ? ` (−${+t.gasto} E.S)` : ''}`}</button>`)
     : t.tipo !== 'P' ? `<button class="btn sm red" data-tuse="${i}">Usar</button>` : '';
-  return `<article class="move tecmove learned${ligado ? ' buff-ligado' : ''}">
+  return `<article class="move tecmove learned${ligado ? ' buff-ligado' : ''}${forma ? ' transf-ligada' : ''}">
     <div class="move-h">
       <div class="move-name"><span class="ix">TP</span><span>${esc(t.nome || 'Técnica sem nome')}</span></div>
       <div class="badges"><span class="badge ${t.tipo}">${KIND[t.tipo] || 'Ataque'}</span><span class="badge">Própria</span></div>
@@ -4366,6 +4508,7 @@ function rollTec(t){
 function useTec(i){
   const t = normTec(S.tecs[i]); if(!t) return;
   if(t.tipo === 'F'){ alternarBuff(i); return; }
+  if(t.tipo === 'X'){ transformar(i); return; }
   const nome = t.nome || 'Técnica própria';
   const buffs = t.tipo === 'P' ? [] : buffsPara(`tec:${t.nome}`, !['R','T','P'].includes(t.tipo));
   const g = custoComBuffs(t.gasto, buffs);
@@ -4381,7 +4524,7 @@ function useTec(i){
 
 /* faixa de resultado (mínimo, média e máximo) contando todas as combinações dos dados */
 function tecRange(t){
-  if(t.tipo === 'P' || t.tipo === 'F' || t.rolagem) return null;
+  if(t.tipo === 'P' || t.tipo === 'F' || t.tipo === 'X' || t.rolagem) return null;
   const p = tecPattern(t); if(!p) return null;
   const sl = Math.max(1, +t.nivel||1), faces = p.dice.map(faceOf);
   if(faces.reduce((a,f)=>a*f, 1) > 400000) return null;   // dados demais para contar todas as combinações
@@ -4440,7 +4583,7 @@ function renderTmForm(){
   const opt = (f, list) => `<div class="opt-cards">${list.map(([v,n,dsc])=>`<button type="button" class="opt ${on(f,v)?'on':''}" data-tmset="${f}|${v}" aria-pressed="${on(f,v)}"><b>${n}</b><span>${dsc}</span></button>`).join('')}</div>`;
   const seg = (f, list) => `<div class="seg">${list.map(([v,l])=>`<button type="button" class="${on(f,v)?'on':''}" data-tmset="${f}|${v}" aria-pressed="${on(f,v)}">${l}</button>`).join('')}</div>`;
   const step = (f, label) => `<div class="f"><span class="lbl">${label}</span><div class="stepper2"><button type="button" data-tmstep="${f}|-1" aria-label="Diminuir ${label}">−</button><input class="nonneg" inputmode="numeric" maxlength="3" data-tm="${f}" data-num value="${esc(t[f])}" aria-label="${label}"><button type="button" data-tmstep="${f}|1" aria-label="Aumentar ${label}">+</button></div></div>`;
-  const passiva = t.tipo === 'P', teste = t.tipo === 'T', buffer = t.tipo === 'F';
+  const passiva = t.tipo === 'P', teste = t.tipo === 'T', buffer = t.tipo === 'F', transf = t.tipo === 'X';
   let n = 0; const num = () => String(++n).padStart(2,'0');
   const cheio = t.dados.length >= MAX_DADOS_TEC;
   const dadosHtml = `
@@ -4473,7 +4616,22 @@ function renderTmForm(){
       <div class="tm-sec-h"><span class="n">${num()}</span>Ativação<small>Quando o buff vale.</small></div>
       ${opt('bAtiv', BUFF_ATIV)}
     </section>` : ''}
-    ${passiva || buffer ? '' : `<section class="tm-sec">
+    ${transf ? `<section class="tm-sec tm-transf">
+      <div class="tm-sec-h"><span class="n">${num()}</span>A forma<small>O que muda enquanto você está transformado. Use só o que quiser.</small></div>
+      <div class="tm-grid">
+        ${step('xCA', '+ C.A')}${step('xMov', '+ Movimento')}${step('xDano', '+ Dano nos ataques')}${step('xQV', 'Q.V ao transformar')}
+        <div class="f"><span class="lbl">Dado extra no dano</span>${sel('xDado', [['','Nenhum'], ...ATTRS.map(a=>[a.k, `${a.k} (d${S.attrs[a.k]})`]), ...DADOS_LIVRES.map(f=>[`d${f}`, `d${f}`])])}</div>
+      </div>
+      <span class="hint">O bônus de dano e o dado extra entram em todos os seus ataques (golpes, técnicas e armas) enquanto durar.</span>
+    </section>
+    <section class="tm-sec tm-transf">
+      <div class="tm-sec-h"><span class="n">${num()}</span>Duração e preço<small>Quanto tempo dura e o que custa para manter.</small></div>
+      <div class="tm-grid">
+        ${step('xDur', 'Turnos (0 = até desfazer)')}${step('xManut', 'E.S por turno')}
+      </div>
+      <div class="f"><span class="lbl">Quando acabar</span>${opt('xFim', TRANSF_FIM)}</div>
+    </section>` : ''}
+    ${passiva || buffer || transf ? '' : `<section class="tm-sec">
       <div class="tm-sec-h"><span class="n">${num()}</span>${teste ? 'Teste' : 'Dano'}<small>${teste ? 'Quais dados você soma no teste contra o alvo.' : 'Quais dados rola e como eles contam.'}</small></div>
       ${dadosHtml}
       ${teste ? '' : `${opt('modo', TEC_MODOS)}
@@ -4483,19 +4641,19 @@ function renderTmForm(){
       </div>`}
     </section>`}
     <section class="tm-sec">
-      <div class="tm-sec-h"><span class="n">${num()}</span>Escala e custo<small>${buffer ? 'Nível do buff e quanto custa para ligar.' : 'Quanto pesa e quanto cresce a cada nível.'}</small></div>
+      <div class="tm-sec-h"><span class="n">${num()}</span>Escala e custo<small>${buffer ? 'Nível do buff e quanto custa para ligar.' : transf ? 'Nível da forma e quanto custa para transformar.' : 'Quanto pesa e quanto cresce a cada nível.'}</small></div>
       <div class="tm-grid">
-        ${passiva || teste || buffer ? '' : step('fixo', 'Bônus fixo') + step('slm', '+ por nível') + step('hits', 'Golpes por uso')}
-        ${passiva || (buffer && t.bAtiv === 'passivo') ? '' : step('gasto', buffer ? 'E.S para ligar' : 'Gasto de E.S')}
+        ${passiva || teste || buffer || transf ? '' : step('fixo', 'Bônus fixo') + step('slm', '+ por nível') + step('hits', 'Golpes por uso')}
+        ${passiva || (buffer && t.bAtiv === 'passivo') ? '' : step('gasto', buffer ? 'E.S para ligar' : transf ? 'E.S para transformar' : 'Gasto de E.S')}
       </div>
       <div class="f"><span class="lbl">Nível da técnica</span>${seg('nivel', [[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']])}
         <span class="hint">Cada nível custa 1 PC. Você tem ${pts} PC para esta técnica.</span></div>
     </section>
     <section class="tm-sec">
-      <div class="tm-sec-h"><span class="n">${num()}</span>Efeito<small>${passiva ? 'O que ela faz o tempo todo.' : buffer ? 'Descreva o buff (aparece no card).' : 'O que acontece além do dano.'}</small></div>
-      <textarea class="box" data-tm="desc" style="min-height:96px" placeholder="Descreva o golpe e o que ele causa.">${esc(t.desc)}</textarea>
-      <div class="fx-chips">${TEC_FX.map(f=>`<button type="button" data-tmfx="${esc(f)}">+ ${esc(f.replace(/\.$/,''))}</button>`).join('')}</div>
-      ${passiva || buffer ? '' : `<details ${t.rolagem ? 'open' : ''}><summary class="lbl" style="cursor:pointer; display:list-item">Fórmula livre (avançado)</summary>
+      <div class="tm-sec-h"><span class="n">${num()}</span>${transf ? 'Visual e efeito' : 'Efeito'}<small>${passiva ? 'O que ela faz o tempo todo.' : buffer ? 'Descreva o buff (aparece no card).' : transf ? 'Como o lutador fica transformado (aparece no card).' : 'O que acontece além do dano.'}</small></div>
+      <textarea class="box" data-tm="desc" style="min-height:96px" placeholder="${transf ? 'Ex.: os olhos ficam vermelhos, as veias saltam e ele não sente dor.' : 'Descreva o golpe e o que ele causa.'}">${esc(t.desc)}</textarea>
+      ${transf ? '' : `<div class="fx-chips">${TEC_FX.map(f=>`<button type="button" data-tmfx="${esc(f)}">+ ${esc(f.replace(/\.$/,''))}</button>`).join('')}</div>`}
+      ${passiva || buffer || transf ? '' : `<details ${t.rolagem ? 'open' : ''}><summary class="lbl" style="cursor:pointer; display:list-item">Fórmula livre (avançado)</summary>
         <input class="in mono" style="margin-top:6px" data-tm="rolagem" maxlength="60" value="${esc(t.rolagem)}" placeholder="ex.: dFOR+dAGI+6 · substitui a fórmula montada"></details>`}
     </section>`;
 }
@@ -4511,11 +4669,14 @@ function renderTmSide(){
          <div class="stat"><div class="v">${r.max}</div><div class="l">Máximo</div></div>
        </div>
        <p class="hint" style="margin:0">Sem contar bônus de classe, efeitos e crítico.</p>`
+    : t.tipo === 'X'
+    ? `<div class="lbl">Como a transformação funciona</div>
+       <p class="hint" style="margin:0">Aperte <b>⚡ Transformar</b> no card${+t.gasto ? ` (gasta ${+t.gasto} E.S)` : ''}. Enquanto durar: ${esc(resumoTransf(t))}. Duração: ${esc(duracaoTransf(t))}. Use <b>Passar turno</b> a cada turno seu; quando acabar: ${esc((TRANSF_FIM.find(f=>f[0] === t.xFim) || TRANSF_FIM[0])[1].toLowerCase())}. Só uma forma fica ativa por vez.</p>`
     : t.tipo === 'F'
     ? `<div class="lbl">Como o buff funciona</div>
        <p class="hint" style="margin:0">Quando estiver ${t.bAtiv === 'passivo' ? 'ativo (sempre)' : 'ligado'}, ao usar <b>${esc(nomeAlvo(t.bAlvo))}</b>: ${esc(resumoBuff(t))}.${t.bAtiv === 'proximo' ? ' Depois do uso, ele desliga sozinho.' : ''} O bônus aparece no detalhe da rolagem como “Buff”.</p>`
     : `<p class="hint" style="margin:0">${t.tipo==='P' ? 'Passiva: não rola dados.' : t.rolagem ? 'Fórmula livre: use “Testar rolagem” para ver um resultado.' : 'Sem dados escolhidos, ou dados demais para calcular: use “Testar rolagem”.'}</p>`;
-  $('#tmTest').hidden = t.tipo === 'P' || t.tipo === 'F' || (!tecPattern(t) && !t.rolagem);
+  $('#tmTest').hidden = t.tipo === 'P' || t.tipo === 'F' || t.tipo === 'X' || (!tecPattern(t) && !t.rolagem);
 }
 function saveTecModal(){
   const t = TM.d; if(!t) return;
@@ -4557,7 +4718,7 @@ document.addEventListener('click', e=>{
   }
   if(d.tmstep){
     const [f, dv] = d.tmstep.split('|'), lim = {fixo:[0,200], slm:[0,50], hits:[1,10], gasto:[0,200], bDano:[0,200], bNivel:[0,50], bCusto:[0,99]}[f] || [0,200];
-    t[f] = clamp((+t[f]||0) + (+dv), lim[0], lim[1]);
+    t[f] = clamp((+t[f]||0) + (+dv), ...({xCA:[0,20], xMov:[0,30], xDano:[0,200], xQV:[0,300], xDur:[0,20], xManut:[0,99]}[f] || lim));
     const inp = $(`#tmForm [data-tm="${f}"]`); if(inp) inp.value = t[f];
     renderTmSide(); return;
   }
@@ -4729,6 +4890,44 @@ function aberturaTocar(){
 function aberturaFechar(){ if(AB_EL){ const v = AB_EL.querySelector('video'); if(v){ v.pause(); v.removeAttribute('src'); v.load(); } AB_EL.remove(); AB_EL = null; } }
 document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && AB_EL) aberturaFechar(); });
 $('#btnAbertura')?.addEventListener('click', aberturaEnviar);
+
+/* ---------- v3.9: botão "Ir para o Owlbear" (o mestre grava o link da sala; todos veem) ---------- */
+const OBR_RE = /^https:\/\/(www\.)?owlbear\.rodeo\/\S+$/i;
+let OBR_SALA = '';
+function mostrarSala(){
+  const a = document.getElementById('btnOwlbear');
+  if(a){ a.hidden = !OBR_SALA; if(OBR_SALA) a.href = OBR_SALA; }
+  const inp = document.getElementById('obrSalaIn'); if(inp && document.activeElement !== inp) inp.value = OBR_SALA;
+}
+async function carregarSala(){
+  if(!sb) return;
+  try{
+    const {data, error} = await sb.from('config').select('valor').eq('chave', 'owlbear_sala').maybeSingle();
+    if(error) throw error;
+    OBR_SALA = OBR_RE.test(data?.valor || '') ? data.valor : '';
+  }catch(e){ OBR_SALA = ''; }   // sem a tabela (schema-10 não rodado): só não mostra o botão
+  mostrarSala();
+}
+async function salvarSala(){
+  const v = $('#obrSalaIn').value.trim(), msg = $('#obrSalaMsg');
+  if(v && !OBR_RE.test(v)){ msg.textContent = 'Cole o endereço da sala, começando com https://www.owlbear.rodeo/'; return; }
+  msg.textContent = 'Salvando…';
+  const {error} = await sb.from('config').upsert({chave:'owlbear_sala', valor:v, atualizado_em:new Date().toISOString()});
+  if(error){
+    msg.textContent = /config|relation|schema cache|42P01|PGRST205/i.test(`${error.code} ${error.message}`)
+      ? 'Falta rodar o arquivo supabase/schema-10.sql no Supabase (uma vez só).' : 'Não salvou: ' + traduz(error);
+    return;
+  }
+  OBR_SALA = v; mostrarSala();
+  msg.textContent = v ? 'Salvo. Todos já veem o botão “Ir para o Owlbear” no topo.' : 'Link apagado: o botão sumiu do topo.';
+}
+$('#obrSalaSave')?.addEventListener('click', salvarSala);
+$('#obrSalaIn')?.addEventListener('keydown', e=>{ if(e.key === 'Enter') salvarSala(); });
+if(sb){
+  carregarSala();
+  sb.channel('config-sala').on('postgres_changes', {event:'*', schema:'public', table:'config'}, carregarSala).subscribe();
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) carregarSala(); });
+}
 document.addEventListener('change', e=>{
   if(!e.target.matches?.('[data-anim-dado]')) return;
   try{ localStorage.setItem(DADO_PREF, e.target.checked ? '1' : '0'); }catch(err){}
@@ -4831,6 +5030,12 @@ function dmgBonuses(parts){
   if(C==='demolidor'){ const d = rollDie(8); extra += d; parts.push(`Demolidor d8[${d}]`); }
   if(C==='implacavel' && S.qv < D.qvMax/2){ const d = rollDie(S.attrs.FOR); extra += d; parts.push(`Implacável d${S.attrs.FOR}[${d}]`); }
   for(const e of EFFECTS){ if(S.fx[e.id] && e.dmg){ extra += e.dmg; parts.push(`${e.n} ${e.dmg}`); } }
+  const tx = transfAtiva();
+  if(tx){
+    const nm = tx.nome || 'Transformação';
+    if(+tx.xDano){ extra += +tx.xDano; parts.push(`${nm} +${+tx.xDano}`); }
+    if(tx.xDado){ const f = faceOf(tx.xDado), d = rollDie(f); extra += d; parts.push(`${nm} ${ehDadoLivre(tx.xDado) ? tx.xDado : `d${tx.xDado}(d${f})`}[${d}]`); }
+  }
   return extra;
 }
 function useMove(key){
@@ -5032,6 +5237,7 @@ document.addEventListener('click', e=>{
   }
   if(d.tuse!==undefined){ useTec(+d.tuse); return; }
   if(d.tbuff!==undefined){ alternarBuff(+d.tbuff); return; }
+  if(d.tturno!==undefined){ turnoTransf(+d.tturno); return; }
   if(d.tecedit!==undefined){ openTecModal(+d.tecedit); return; }
   if(d.tecsl){ const tc = S.tecs[+d.tecsl], v = +d.v; tc.nivel = (+tc.nivel === v) ? v-1 : v; save(); renderAll(); return; }
   switch(t.id){
@@ -5875,6 +6081,7 @@ document.addEventListener('keydown', e=>{
   btn.setAttribute('aria-label', 'Abrir menu'); btn.setAttribute('aria-controls', 'drawer'); btn.setAttribute('aria-expanded', 'false');
   btn.innerHTML = '<span></span><span></span><span></span>';
   const right = document.createElement('div'); right.className = 'top-right';
+  const obrGo = top.querySelector('#btnOwlbear'); if(obrGo) right.appendChild(obrGo);
   if(saved) right.appendChild(saved);
   top.innerHTML = ''; top.append(btn, brand, right);
 
