@@ -1921,6 +1921,56 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible{outline:2px soli
 .obr-cfg-row{display:flex; gap:6px}
 .obr-cfg-row .in{flex:1; min-width:0}
 #obrSalaMsg{display:block; margin-top:6px; color:var(--ink-2)}
+/* =====================================================================
+   v3.10 · PAINEL DO ACERTO (abre depois de rolar os dois dados)
+   ===================================================================== */
+.move-stats .ac{color:var(--yellow)}
+.atq{position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); z-index:115; width:min(480px,calc(100vw - 24px));
+  max-height:calc(100vh - 32px); overflow:auto; display:grid; gap:12px; padding:14px 16px 16px; background:#0d0d0d; border:1px solid #333; border-top:2px solid var(--yellow); border-radius:3px;
+  box-shadow:0 24px 70px rgba(0,0,0,.8); animation:atqIn .2s ease-out}
+@keyframes atqIn{from{opacity:0; transform:translate(-50%,14px)}}
+.atq:focus{outline:none}
+.atq-h{display:flex; align-items:center; gap:10px}
+.atq-h .lbl{color:var(--yellow)}
+.atq-h > b{flex:1; min-width:0; font-family:var(--display); font-weight:800; font-stretch:80%; font-size:18px; line-height:1.1; text-transform:uppercase; overflow-wrap:anywhere}
+.atq-h .x{width:34px; height:34px; font-size:20px}
+.atq-main{display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px; align-items:center}
+.atq-v{font-family:var(--display); font-weight:900; font-stretch:75%; font-size:58px; line-height:.9; color:var(--yellow); min-width:58px; text-align:center; font-variant-numeric:tabular-nums}
+.atq-d{font-family:var(--mono); font-size:12.5px; line-height:1.5; color:var(--ink-2); overflow-wrap:anywhere}
+.atq-d b{color:var(--yellow)}
+.atq-d em{display:block; font-style:normal; font-weight:700; color:#ff6b5e}
+.atq-golpes{display:grid; grid-template-columns:repeat(auto-fit,minmax(74px,1fr)); gap:6px}
+.atq-g{display:grid; gap:2px; place-items:center; padding:8px 4px; background:#141414; border:1px solid #2c2c2c; border-radius:2px; color:var(--ink-3)}
+.atq-g b{font-family:var(--display); font-weight:900; font-stretch:75%; font-size:26px; line-height:1}
+.atq-g small,.atq-g i{font-family:var(--mono); font-style:normal; font-size:11px}
+.atq-g.on{border-color:var(--yellow); color:var(--ink)}
+.atq-g.on b{color:var(--yellow)}
+.atq-g:not(.on) b{text-decoration:line-through; text-decoration-thickness:2px}
+.atq-g:disabled{cursor:default; opacity:1}
+.atq-linha{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.atq-ca{display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--ink-2)}
+.atq .atq-ca input{width:58px; text-align:center; font-size:18px; padding:6px 4px; background:#141414; border:1px solid #3a3a3a; border-radius:2px}
+.atq-r{flex:1; min-width:150px; font-size:14px; color:var(--ink-3)}
+.atq-r.ok{color:#6fd08c; font-weight:700}
+.atq-r.ruim{color:#ff8a7e; font-weight:700}
+.atq-sit{display:flex; flex-wrap:wrap; gap:6px}
+.atq-sit > button{display:grid; gap:1px; text-align:left; padding:7px 10px; background:#141414; border:1px solid #2c2c2c; border-radius:2px; color:var(--ink-3)}
+.atq-sit > button b{font-size:13px; color:var(--ink)}
+.atq-sit > button span{font-size:11.5px; line-height:1.3}
+.atq-sit > button.on{border-color:var(--yellow); background:rgba(245,196,0,.07)}
+.atq-sit > button.on b{color:var(--yellow)}
+.atq-aj{display:inline-flex; align-items:center; gap:6px; margin-left:auto; font-size:12.5px; color:var(--ink-3)}
+.atq-aj button{width:32px; height:32px; background:#151515; border:1px solid #2c2c2c; border-radius:2px; color:var(--ink); font-size:17px; line-height:1}
+.atq-aj b{min-width:28px; text-align:center; font-family:var(--mono); color:var(--ink)}
+.atq button:focus-visible,.atq input:focus-visible{outline:2px solid var(--yellow); outline-offset:2px}
+.atq-ef{margin:0; padding-left:10px; border-left:2px solid #333; font-size:13px; line-height:1.45; color:var(--ink-2)}
+.atq-f{display:flex; flex-wrap:wrap; gap:8px}
+.atq-f .btn.red{flex:1 1 160px}
+.atq .hint{margin:0}
+body.com-cel .atq{bottom:calc(84px + env(safe-area-inset-bottom, 0px)); max-height:calc(100vh - 100px)}
+@media (max-width:480px){ .atq{padding:12px} .atq-v{font-size:48px; min-width:48px} .atq-aj{margin-left:0} }
+@media (prefers-reduced-motion:reduce){ .atq{animation:none} }
+@media print{ .atq{display:none !important} }
 </style>
 <div class="grain" aria-hidden="true"></div>
 <button class="cel-fab" id="celFab" hidden aria-expanded="false" aria-label="Abrir o celular" title="Celular: conversas entre personagens">
@@ -1931,7 +1981,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible{outline:2px soli
 <header class="topbar">
   <div class="brand">
     <div class="logo">GAENG<b>DAN</b></div>
-    <span class="hangul" aria-hidden="true">갱단</span><span class="ver" title="Versão da ficha">v3.9</span>
+    <span class="hangul" aria-hidden="true">갱단</span><span class="ver" title="Versão da ficha">v3.10</span>
     <span class="tagline">Tenkawa, 1994</span>
   </div>
   <a class="obr-go" id="btnOwlbear" href="#" target="_blank" rel="noopener" hidden title="Abre a sala da mesa no Owlbear Rodeo numa aba nova">🎲 <span>Ir para o Owlbear</span></a>
@@ -2416,6 +2466,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible{outline:2px soli
           <summary>Combate e morte</summary>
           <ul class="ref-list">
             <li><b>4 ações por combate:</b> movimento, combate, bloqueio e contra-ataque. Gastou, só volta no próximo combate.</li>
+            <li><b>Acerto:</b> antes do dano, role os dois dados de acerto da habilidade e some. Igual ou maior que a C.A do alvo acerta. Vários golpes: um acerto para cada. Manobras já são um teste e não rolam acerto.</li>
             <li><b>Inspiração:</b> comum +4 no reroll; de combate +1d8.</li>
             <li><b>Caiu:</b> sem estabilização, testes contra morte. 3 falhas = morte.</li>
             <li><b>Dano ≥ 2× a vida:</b> penalidade à escolha do mestre.</li>
@@ -2756,7 +2807,7 @@ const STYLES = {
     M('Ippon Seoi Nage',1,4,'12','A','FOR+CON AR 1 10 3','','Requer alvo agarrado.'),
     M('Kesa Katame (Imobilização)',3,4,'','S','','','Imobilizado, o alvo só escapa por (FOR+CON) e sofre {4+SL*2} de dano por turno.'),
     M('Kuzushi',4,1,'','P','','','Ao acertar um golpe, o alvo recebe −1 de acerto no próximo turno.'),
-    M('Harai Goshi',5,4,'20-SL','A','FOR+CON HR 2 16 5','','Requer vencer um teste antes.'),
+    M('Harai Goshi',5,4,'20-SL','A','FOR+CON HR 2 16 5','','A rolagem de acerto já é o teste do arremesso.'),
     M('Sankaku Jime (Triângulo)',6,3,'22-SL','A','FOR+AGI HR 1 14 6','','Alvo caído. Se crítico, o alvo perde 2 turnos.'),
     M('Mestre da Quebrada',7,1,'','P','','','Ao derrubar alguém, +2 de acerto e +5 de dano no próximo ataque.'),
   ]},
@@ -2811,6 +2862,40 @@ const GOLPES_NOVOS = {
   ],
 };
 for(const k in GOLPES_NOVOS) if(STYLES[k]) STYLES[k].m.push(...GOLPES_NOVOS[k]);
+/* v3.10 · DADOS DE ACERTO dos golpes do livro. Para mudar o acerto de um golpe, mova o nome dele para outra linha. */
+const ACERTO_GOLPES = {
+  // direto: golpe reto e rápido
+  'AGI+FOR': ['Jab Duplo', 'Uppercut Ascendente', 'Golpe Meteoro', 'Teep (Chute Frontal)', 'Joelhada Ascendente', 'Gyaku-Zuki (Soco Reverso)', 'Mae Geri (Chute Frontal)', 'Martelo do Vento', 'Jab-Cruzado', 'Middle Kick', 'Gancho de Esquerda', 'Palma do Tigre', 'Ap Chagi (Chute Frontal)', 'Dollyo Chagi (Chute Circular)'],
+  // pesado: o corpo inteiro vai junto
+  'FOR+CON': ['Cruzado Carregado', 'Overhand Demolidor', 'Cotovelo Curto', 'Chute Circular Pesado (Low Kick)', 'Yoko Geri (Chute Lateral)', 'Benção Pesada', 'Suplex', 'Slam Brutal', 'Lariat', 'German Suplex', 'Chute Baixo (Low Kick)', 'Cotovelo Curvo'],
+  // preciso: mira e tempo certo
+  'AGI+INT': ['Jab Preciso', 'Contra-Golpe Técnico', 'Gancho no Fígado', 'Kizami-Zuki (Soco Avançado)', 'Mawashi Geri (Chute Circular)', 'Chute Alto (High Kick)', 'Golpe Relaxado', 'Naeryo Chagi (Chute Machado)', 'Uchi Mata'],
+  // alavanca: torção, finalização e arremesso técnico
+  'FOR+INT': ['Chave de Braço (Armlock)', 'Triângulo', 'Kimura', 'Palma Explosiva (Fa Jin)', 'Golpe de Alavanca', 'Golpe Frio', 'Ruptura Articular', 'Ippon Seoi Nage', 'Harai Goshi', 'Sankaku Jime (Triângulo)'],
+  // acrobático: giros e saltos
+  'AGI+CON': ['Joelhada Voadora', 'Ushiro Geri (Chute Giratório)', 'Armada', 'Aú Batido', 'Spinning Back Fist', 'Chute Giratório do Dragão', 'Asas do Dragão', 'Barrage Aérea', 'Chute Tornado', 'Voadora Dupla', 'Dwi Chagi (Chute de Costas)'],
+  // pressão: finta, ginga e rajada
+  'AGI+PRE': ['Flurry (Rajada de Socos)', 'Oito Armas Despertas', 'Meia-Lua de Frente', 'Queixada', 'Blitz', 'Punhos em Rajada', 'Chute Sem Sombra'],
+};
+const ACERTO_DE = Object.fromEntries(Object.entries(ACERTO_GOLPES).flatMap(([k,l])=>l.map(n=>[n,k])));
+function acertoDe(m){ return m && m.dmg && !m.red ? (ACERTO_DE[m.n] || 'AGI+FOR') : ''; }
+/* golpes múltiplos: dano extra quando todos acertam */
+const ACERTO_TODOS = {'Oito Armas Despertas':'SL*5', 'Punhos em Rajada':'SL*3', 'Barrage Aérea':'SL*3', 'Voadora Dupla':'SL*4', 'Jab Duplo':'SL*2', 'Chute Sem Sombra':'SL*3'};
+/* golpes aprendidos que mexem no acerto (sempre = soma sozinho; os outros o jogador liga no painel) */
+const ACERTO_PASSIVAS = {
+  'Ritmo de Combate': {v:'SL', sempre:true},
+  'Kata Interiorizado': {v:'SL', q:'você acertou este alvo no turno anterior'},
+  'Passagem de Guarda': {v:'2', q:'alvo caído ou segurado'},
+  'Negativa e Subida': {v:'2', q:'você esquivou por 5 ou mais'},
+  'Jogo Fechado': {v:'2', max:4, q:'cada acerto seguido no mesmo alvo'},
+  'Combinação': {v:'1+SL', q:'você acabou de acertar um golpe neste turno'},
+  'Forma Suprema': {v:'2', q:'primeiro ataque do turno'},
+  'Defesa com Giro': {v:'2', q:'o atacante errou por 4 ou mais'},
+  'Mestre da Quebrada': {v:'2', q:'você acabou de derrubar alguém'},
+  'Clinch Sujo': {v:'2', q:'alvo preso no clinch'},
+  'Pêndulo': {v:'2', q:'você acabou de esquivar'},
+  'Postura da Garça': {v:'2', q:'você acabou de esquivar com a postura'},
+};
 /* ordem de exibição: por faixa (golpes sem faixa no livro ficam depois da Verde) */
 function ordemGolpes(st){
   const rk = m => m.b < 0 ? 4.5 : m.b;
@@ -4143,6 +4228,7 @@ function renderMoves(){
     const belt = m.b>=0 ? BELTS[m.b] : null;
     const stats = [];
     if(m.cost!=='') stats.push(`<span><b>GASTO</b>${m.cost.includes('SL')?`${m.cost.replace('-',' − ')} = ${cost}`:cost} E.S</span>`);
+    if(acertoDe(m)) stats.push(`<span class="ac"><b>ACERTO</b>${fmtAcerto(acertoDe(m).split('+'))}</span>`);
     if(p) stats.push(`<span class="dmg"><b>${m.red?'REDUÇÃO':'DANO'}</b>${fmtDmg(p, sl)}${m.hits?` ×${tmpl('{'+m.hits+'}',sl)} golpes`:''}</span>`);
     if(m.test) stats.push(`<span><b>TESTE</b>${m.test.replace('+',' + ')}</span>`);
     if(m.crit) stats.push(`<span><b>CRÍTICO</b>${m.crit}</span>`);
@@ -4405,8 +4491,9 @@ function normTec(t){
   if(t.modo === undefined) t.modo = 'HR';
   for(const [k,v] of [['mult',1],['fixo',0],['slm',0],['hits',1],['crit',''],['nivel',1],['gasto',0],['desc',''],['rolagem',''],['nome',''],
     ['bAlvo','todos'],['bDano',0],['bNivel',0],['bDado',''],['bMult',1],['bCusto',0],['bAtiv','ativar'],['ativo',false],
-    ['xCA',2],['xMov',2],['xDano',4],['xDado',''],['xQV',0],['xDur',3],['xManut',0],['xFim','cansado'],['turnos',0]])
+    ['xCA',2],['xMov',2],['xDano',4],['xDado',''],['xQV',0],['xDur',3],['xManut',0],['xFim','cansado'],['turnos',0],['acOn','sim']])
     if(t[k] === undefined || t[k] === null) t[k] = v;
+  t.acerto = acertoTec(t);   // v3.10: dois status da rolagem de acerto
   return t;
 }
 const tecPattern = t => t.tipo !== 'F' && t.tipo !== 'X' && t.dados.length ? {dice:t.dados, mode:t.modo, mult:+t.mult||1, flat:+t.fixo||0, slm:+t.slm||0} : null;
@@ -4441,6 +4528,7 @@ function tecCard(t, i, leal, preview){
   const buff = t.tipo === 'F', ligado = buff && buffAtivo(t);
   const transf = t.tipo === 'X', forma = transf && !!t.ativo && !preview;
   if(+t.gasto && !(buff && t.bAtiv === 'passivo')) stats.push(`<span><b>${buff ? 'PARA LIGAR' : transf ? 'PARA TRANSFORMAR' : 'GASTO'}</b>${+t.gasto} E.S</span>`);
+  if(rolaAcertoTec(t)) stats.push(`<span class="ac"><b>ACERTO</b>${fmtAcerto(t.acerto)}</span>`);
   stats.push(`<span class="dmg">${tecFormula(t)}</span>`);
   if(transf){
     stats.push(`<span><b>DURAÇÃO</b>${esc(duracaoTransf(t))}</span>`);
@@ -4479,31 +4567,26 @@ function tecCard(t, i, leal, preview){
 }
 
 /* rola uma técnica; usado pelo botão Usar e pelo teste do criador */
-function rollTec(t){
+/* gs = golpes que acertaram (sem gs: rola o dano inteiro, usado em reações e no teste do criador) */
+function rollTec(t, gs){
   const sl = Math.max(1, +t.nivel||1), leal = activeArchs().some(a=>a.id==='lealdade');
   if(t.rolagem){
     const r = evalExpr(t.rolagem); if(!r || r.error) return {error: r?.error || 'fórmula inválida'};
     const p = [r.detail]; let tot = r.total;
     if(leal){ tot += 2; p.push('Lealdade +2'); }
     if(t.tipo !== 'R') tot += dmgBonuses(p);
-    return {total:Math.max(0,tot), detail:p.join(' + ') + (t.crit ? ` · crítico ${t.crit}` : '')};
+    return {total:Math.max(0,tot), detail:p.join(' + ') + (t.crit && !gs ? ` · crítico ${t.crit}` : '')};
   }
   const p = tecPattern(t); if(!p) return null;
   if(t.tipo === 'T'){
     const rolls = p.dice.map(k=>rollDie(faceOf(k))), tot = rolls.reduce((a,b)=>a+b,0) + (leal ? 2 : 0);
     return {total:tot, detail:p.dice.map((k,j)=>`${dieLbl(k)}[${rolls[j]}]`).join(' + ') + (leal ? ' + Lealdade 2' : '')};
   }
-  const hits = Math.max(1, +t.hits||1); let total = 0; const segs = [];
-  for(let h = 0; h < hits; h++){
-    const rolls = p.dice.map(k=>rollDie(faceOf(k)));
-    const base = p.mode==='HR' ? Math.max(...rolls) : p.mode==='LR' ? Math.min(...rolls) : rolls.reduce((a,b)=>a+b,0);
-    const fixed = p.flat + p.slm*sl, v = base*p.mult + fixed; total += v;
-    segs.push(`${hits>1?`#${h+1} `:''}${p.mode}[${rolls.join(',')}]=${base}${p.mult>1?'×'+p.mult:''}${fixed?' + '+fixed:''} = ${v}`);
-  }
+  const {total:soma, segs} = rolarGolpes(p, sl, Math.max(1, +t.hits||1), t.crit, gs); let total = soma;
   const parts = [];
   if(leal){ total += 2; parts.push('Lealdade +2'); }
   if(t.tipo !== 'R') total += dmgBonuses(parts);
-  return {total:Math.max(0,total), detail:segs.join(' | ') + (parts.length ? ' | ' + parts.join(' + ') : '') + (t.crit ? ` · crítico ${t.crit}` : '')};
+  return {total:Math.max(0,total), detail:segs.join(' | ') + (parts.length ? ' | ' + parts.join(' + ') : '') + (t.crit && !gs ? ` · crítico ${t.crit}` : '')};
 }
 function useTec(i){
   const t = normTec(S.tecs[i]); if(!t) return;
@@ -4517,6 +4600,12 @@ function useTec(i){
   if(test && test.error){ toast('Fórmula inválida', test.error); return; }
   S.es -= g; renderDerived();
   if((+t.nivel || 1) >= 3 && t.tipo !== 'P') golpeEspecial(nome, +t.nivel);   // v3.6: cut-in de anime
+  if(rolaAcertoTec(t)){   // ataque: primeiro o acerto; o dano só rola se acertar
+    const leal = activeArchs().some(a=>a.id==='lealdade');
+    iniciarAtaque({nome, dados:t.acerto, hits:t.rolagem || !test ? 1 : t.hits, custo:g, crit:t.crit, extra:leal ? [['Lealdade', 2]] : [], efeito:t.desc || '',
+      dano:test ? gs=>aplicarBuffs(rollTec(t, gs), buffs) : null});
+    consumirBuffs(buffs); save(); return;
+  }
   const title = `${nome}${t.tipo==='T' ? ' · teste' : ''}${g ? ` (−${g} E.S)` : ''}`;
   if(test){ doRoll(title, ()=>aplicarBuffs(rollTec(t), buffs)); consumirBuffs(buffs); }
   else { log(nome, t.desc || '', null); toast(nome + (g ? ` · −${g} E.S` : ''), t.desc || ''); save(); }
@@ -4631,6 +4720,12 @@ function renderTmForm(){
       </div>
       <div class="f"><span class="lbl">Quando acabar</span>${opt('xFim', TRANSF_FIM)}</div>
     </section>` : ''}
+    ${t.tipo === 'A' || t.tipo === 'B' || t.tipo === 'S' ? `<section class="tm-sec">
+      <div class="tm-sec-h"><span class="n">${num()}</span>Acerto<small>Os dois dados que você rola antes do dano.</small></div>
+      ${t.tipo === 'A' ? '' : seg('acOn', [['sim','Rola acerto'],['nao','Não precisa acertar']])}
+      ${t.tipo !== 'A' && t.acOn === 'nao' ? '' : `<div class="dice-pick">${ATTRS.map(a=>{ const on = t.acerto.includes(a.k); return `<button type="button" class="dp ${on?'on':''}" data-tmac="${a.k}" aria-pressed="${on}"><b>${a.k}</b><span>d${S.attrs[a.k]}</span></button>`; }).join('')}</div>
+      <span class="hint">Sempre dois status diferentes. Clicar em outro troca o que foi escolhido primeiro.</span>`}
+    </section>` : ''}
     ${passiva || buffer || transf ? '' : `<section class="tm-sec">
       <div class="tm-sec-h"><span class="n">${num()}</span>${teste ? 'Teste' : 'Dano'}<small>${teste ? 'Quais dados você soma no teste contra o alvo.' : 'Quais dados rola e como eles contam.'}</small></div>
       ${dadosHtml}
@@ -4676,6 +4771,11 @@ function renderTmSide(){
     ? `<div class="lbl">Como o buff funciona</div>
        <p class="hint" style="margin:0">Quando estiver ${t.bAtiv === 'passivo' ? 'ativo (sempre)' : 'ligado'}, ao usar <b>${esc(nomeAlvo(t.bAlvo))}</b>: ${esc(resumoBuff(t))}.${t.bAtiv === 'proximo' ? ' Depois do uso, ele desliga sozinho.' : ''} O bônus aparece no detalhe da rolagem como “Buff”.</p>`
     : `<p class="hint" style="margin:0">${t.tipo==='P' ? 'Passiva: não rola dados.' : t.rolagem ? 'Fórmula livre: use “Testar rolagem” para ver um resultado.' : 'Sem dados escolhidos, ou dados demais para calcular: use “Testar rolagem”.'}</p>`;
+  if(rolaAcertoTec(t)){
+    const f = t.acerto.map(k=>S.attrs[k] || 6), bon = bonusAcerto({dados:t.acerto, extra:leal ? [['Lealdade', 2]] : []}).reduce((s,[,v])=>s + v, 0);
+    let ok = 0; for(let i = 1; i <= f[0]; i++) for(let j = 1; j <= f[1]; j++) if(i + j + bon >= D.ca) ok++;
+    $('#tmStats').insertAdjacentHTML('beforeend', `<p class="hint" style="margin:0">Acerto: <b>${fmtAcerto(t.acerto)}${bon ? ` ${bon > 0 ? '+' : '−'} ${Math.abs(bon)}` : ''}</b> · média ${fmt((f[0] + f[1])/2 + 1 + bon)}. Contra uma C.A igual à sua (${D.ca}), acerta ${Math.round(100*ok/(f[0]*f[1]))}% das vezes.</p>`);
+  }
   $('#tmTest').hidden = t.tipo === 'P' || t.tipo === 'F' || t.tipo === 'X' || (!tecPattern(t) && !t.rolagem);
 }
 function saveTecModal(){
@@ -4708,6 +4808,10 @@ document.addEventListener('click', e=>{
     t[f] = (f === 'mult' || f === 'nivel' || f === 'bMult') ? +v : v;
     renderTmForm(); renderTmSide(); return;
   }
+  if(d.tmac){
+    if(!t.acerto.includes(d.tmac)) t.acerto = [t.acerto[1], d.tmac];
+    renderTmForm(); renderTmSide(); return;
+  }
   if(d.tmdie){
     if(t.dados.length < MAX_DADOS_TEC) t.dados = [...t.dados, d.tmdie];
     renderTmForm(); renderTmSide(); return;
@@ -4733,8 +4837,9 @@ document.addEventListener('click', e=>{
     case 'tmDelete': armThen(b, deleteTecModal); break;
     case 'tmTest': {
       const r = rollTec(t);
+      const ac = r && !r.error && rolaAcertoTec(t) ? rolarAcerto({dados:t.acerto, hits:1, extra:activeArchs().some(a=>a.id==='lealdade') ? [['Lealdade', 2]] : []}) : null;
       $('#tmTestOut').innerHTML = !r ? '' : r.error ? `<p class="form-msg err">${esc(r.error)}</p>`
-        : `<div class="tm-test"><span class="tv">${r.total}</span><span class="td">${esc(r.detail)}</span></div>`;
+        : `${ac ? `<div class="tm-test"><span class="tv">${ac.total}</span><span class="td"><b>Acerto</b> · ${esc(ac.detail)}</span></div>` : ''}<div class="tm-test"><span class="tv">${r.total}</span><span class="td">${esc(r.detail)}</span></div>`;
       break;
     }
   }
@@ -4981,9 +5086,201 @@ document.addEventListener('change', e=>{
   if(el.dataset.bonus === 'v'){ BONUS.v = lerBonus(el.value); renderBonus(); }
 });
 function comBonus(r, b, mot){
+  if(r && r.golpes) return somarRoll(r, b, ` ${b > 0 ? '+' : '−'} Bônus livre ${Math.abs(b)}${mot ? ` (${mot})` : ''}`);
   if(!r || r.error || !Number.isFinite(+r.total)) return r;
   return {...r, total: Math.max(0, +r.total + b), detail: `${r.detail} ${b > 0 ? '+' : '−'} Bônus livre ${Math.abs(b)}${mot ? ` (${mot})` : ''}`};
 }
+
+/* =====================================================================
+   v3.10 · ROLAGEM DE ACERTO
+   "Para rolar acerto, você deve rodar uma combinação de dois dados antes
+   de rodar o dano de uma habilidade."
+   1) usar a habilidade gasta o E.S e rola os dois dados de acerto;
+   2) soma igual ou maior que a C.A do alvo acerta;
+   3) só quem acertou rola o dano. Vários golpes: um acerto para cada.
+   ===================================================================== */
+let ATQ = null, ATQ_T = null, ATQ_CA = 0;
+function critMult(c){ const m = /^x(\d+)$/i.exec(String(c || '').trim()); return m ? +m[1] : 1; }
+function fmtAcerto(ks){ return ks.map(k=>`${k} d${S.attrs[k] || 6}`).join(' + '); }
+function acertoPadrao(dados){
+  const a = [...new Set((dados || []).filter(k=>S.attrs[k] !== undefined))].slice(0,2);
+  for(const k of ['FOR','AGI']) if(a.length < 2 && !a.includes(k)) a.push(k);
+  return a;
+}
+/* técnica própria: dois status diferentes; sem escolha válida, vale a dos dados de dano */
+function acertoTec(t){
+  const a = Array.isArray(t.acerto) ? t.acerto.filter(k=>S.attrs[k] !== undefined) : [];
+  return a.length === 2 && a[0] !== a[1] ? a : acertoPadrao(t.dados);
+}
+/* Ataque sempre rola acerto. Técnica e Sustentada só quando causam dano (e o criador pode desligar). */
+function rolaAcertoTec(t){
+  return t.tipo === 'A' || ((t.tipo === 'B' || t.tipo === 'S') && t.acOn !== 'nao' && (!!t.rolagem || (t.dados || []).length > 0));
+}
+function acertoArma(w){ return (w && w.tipo === 'Armas de fogo' ? 'AGI+INT' : 'AGI+FOR').split('+'); }
+function golpesComAcerto(sempre){
+  const st = STYLES[S.estilo]; if(!st) return [];
+  return st.m.map((m,i)=>({n:m.n, sl:S.golpes[`${S.estilo}:${i}`] || 0, p:ACERTO_PASSIVAS[m.n]}))
+    .filter(x=>x.sl && x.p && !!x.p.sempre === sempre).map(x=>({...x, v:+tmpl('{' + x.p.v + '}', x.sl)}));
+}
+/* bônus que entram sozinhos em toda rolagem de acerto */
+function bonusAcerto(a){
+  const b = [...(a.extra || [])], arq = activeArchs().map(x=>x.id);
+  if(arq.includes('emocional')) b.push(['Controle Emocional', 2]);
+  if(arq.includes('treino') && a.dados.some(k=>k === 'FOR' || k === 'AGI')) b.push(['Treino Diário', 1]);
+  if(arq.includes('leve') && a.dados.includes('AGI')) b.push(['Corpo Leve', 1]);
+  if(a.corpo !== false) golpesComAcerto(true).forEach(x=>b.push([x.n, x.v]));
+  if(S.fx.caido) b.push(['Caído', -4]);
+  return b;
+}
+/* bônus que dependem da cena: o jogador liga no painel do ataque */
+function situacoesAcerto(a){
+  const l = a.corpo === false ? [] : golpesComAcerto(false).map(x=>({id:x.n, n:x.n, v:x.v, max:x.p.max || 1, q:x.p.q}));
+  if(S.classe === 'duelista' && (S.classUsed < 2 || a.sit.duelista)) l.push({id:'duelista', n:'Duelista', v:2, max:1, q:`gasta 1 uso da classe (${Math.max(0, 2 - S.classUsed)} de 2 restantes)`});
+  if(S.classe === 'predador') l.push({id:'predador', n:'Predador', v:4, max:1, q:'você está furtivo'});
+  return l;
+}
+function rolarAcerto(a){
+  const bon = bonusAcerto(a), soma = bon.reduce((t,[,v])=>t + v, 0);
+  const txt = bon.map(([n,v])=>`${n} ${v > 0 ? '+' : '−'}${Math.abs(v)}`).join(' + ');
+  const golpes = Array.from({length:a.hits || 1}, (_,i)=>{
+    const rs = a.dados.map(k=>rollDie(S.attrs[k] || 6));
+    return {n:i + 1, total:rs.reduce((x,y)=>x + y, 0) + soma, crit:rs.every((v,j)=>v === (S.attrs[a.dados[j]] || 6)),
+      det:a.dados.map((k,j)=>`${k} d${S.attrs[k] || 6}[${rs[j]}]`).join(' + ')};
+  });
+  return golpes.length === 1
+    ? {golpes, total:golpes[0].total, detail:golpes[0].det + (txt ? ' + ' + txt : '')}
+    : {golpes, total:undefined, detail:golpes.map(g=>`#${g.n} ${g.det} = ${g.total}`).join(' | ') + (txt ? ` | em cada um: ${txt}` : '')};
+}
+/* soma um bônus numa rolagem; no acerto de vários golpes, soma em cada um */
+function somarRoll(r, v, txt){
+  const out = {...r, detail:r.detail + txt};
+  if(r.golpes) out.golpes = r.golpes.map(g=>({...g, total:g.total + v}));
+  if(Number.isFinite(r.total)) out.total = r.total + v;
+  return out;
+}
+/* dano só dos golpes que acertaram (gs). Num golpe múltiplo, o crítico de cada um é independente. */
+function rolarGolpes(p, sl, hits, crit, gs){
+  let total = 0; const segs = [], face = k=>/^d\d+$/.test(String(k)) ? +String(k).slice(1) : (S.attrs[k] || 6);
+  for(const g of gs || Array.from({length:hits}, (_,i)=>({n:i + 1}))){
+    const rolls = p.dice.map(k=>rollDie(face(k)));
+    const base = p.mode === 'HR' ? Math.max(...rolls) : p.mode === 'LR' ? Math.min(...rolls) : rolls.reduce((a,b)=>a + b, 0);
+    const fixed = p.flat + p.slm*sl, cx = hits > 1 && g.crit ? critMult(crit) : 1, v = (base*p.mult + fixed)*cx;
+    total += v;
+    segs.push(`${hits > 1 ? `#${g.n} ` : ''}${p.mode}[${rolls.join(',')}]=${base}${p.mult > 1 ? '×' + p.mult : ''}${fixed ? ' + ' + fixed : ''}${cx > 1 ? ` · CRÍTICO ×${cx}` : ''} = ${v}`);
+  }
+  return {total, segs};
+}
+function danoDoGolpe(m, p, sl, hits, gs){
+  const r = rolarGolpes(p, sl, hits, m.crit, gs), parts = [], ex = ACERTO_TODOS[m.n];
+  let total = r.total;
+  if(ex && gs && gs.length === hits){ const v = +tmpl('{' + ex + '}', sl); total += v; parts.push(`todos acertaram +${v}`); }
+  total += dmgBonuses(parts);
+  return {total:Math.max(0, total), detail:r.segs.join(' | ') + (parts.length ? ' | ' + parts.join(' + ') : '')};
+}
+function fichaDoAtaque(){ return typeof CUR !== 'undefined' ? CUR.id : null; }
+
+/* o = {nome, dados:['AGI','INT'], hits, custo, crit, corpo, extra, efeito, dano:gs=>({total,detail})} */
+function iniciarAtaque(o){
+  fecharAtaque();
+  const a = ATQ = {hits:1, custo:0, crit:'', corpo:true, extra:[], efeito:'', dano:null, ...o, sid:fichaDoAtaque(), golpes:null, sit:{}, aj:0};
+  a.hits = Math.max(1, +a.hits || 1);
+  doRoll(`${a.nome} · acerto${a.hits > 1 ? ` (${a.hits} golpes)` : ''}${a.custo ? ` (−${a.custo} E.S)` : ''}`, ()=>rolarAcerto(a), {acerto:a});
+}
+/* doRoll chama aqui em vez do aviso: abre o painel depois da animação dos dados */
+function receberAcerto(a, r, espera){
+  if(ATQ !== a) return;
+  a.golpes = r.golpes.map(g=>({...g, on:true})); a.detail = r.detail; a.ultima = lastRoll;
+  clearTimeout(ATQ_T); document.getElementById('atq')?.remove();
+  ATQ_T = setTimeout(()=>{ if(ATQ === a) renderAtaque(); }, espera);
+}
+function fecharAtaque(){ ATQ = null; clearTimeout(ATQ_T); document.getElementById('atq')?.remove(); }
+function extraAtaque(a){ return a.aj + situacoesAcerto(a).reduce((t,s)=>t + s.v*(a.sit[s.id] || 0), 0); }
+function totalAcerto(a, g){ return g.total + extraAtaque(a); }
+function golpesCertos(a){ return a.golpes.filter(g=>ATQ_CA ? totalAcerto(a, g) >= ATQ_CA : g.on); }
+function renderAtaque(){
+  const a = ATQ; if(!a || !a.golpes) return;
+  let el = document.getElementById('atq');
+  if(!el){
+    el = document.createElement('section'); el.id = 'atq'; el.className = 'atq';
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Rolagem de acerto'); el.tabIndex = -1;
+    document.body.appendChild(el);
+    document.getElementById('toast')?.classList.remove('on');
+  }
+  const foco = document.activeElement?.id === 'atqCa';
+  const varios = a.hits > 1, certos = golpesCertos(a), ex = extraAtaque(a), g0 = a.golpes[0], tot = totalAcerto(a, g0), dif = tot - ATQ_CA, cx = critMult(a.crit);
+  const acertou = certos.length > 0;
+  const texto = varios ? `${certos.length} de ${a.hits} golpes acertaram`
+    : !ATQ_CA ? 'Igual ou maior que a C.A do alvo: acertou' : dif > 0 ? `Acertou por ${dif}` : dif === 0 ? 'Acertou na medida da C.A' : `Errou por ${-dif}`;
+  const sit = situacoesAcerto(a);
+  const insp = (S.insp.comum ? '<button type="button" class="btn sm ghost" data-atq="insp|comum">Inspiração +4</button>' : '')
+    + (S.insp.combate ? '<button type="button" class="btn sm ghost" data-atq="insp|combate">Inspiração +1d8</button>' : '');
+  el.innerHTML = `
+    <header class="atq-h"><span class="lbl">Acerto</span><b>${esc(a.nome)}</b><button type="button" class="x" data-atq="fechar" aria-label="Fechar sem rolar o dano" title="Fechar sem rolar o dano">×</button></header>
+    ${varios
+      ? `<div class="atq-golpes" role="group" aria-label="Golpes que acertaram">${a.golpes.map((g,i)=>{ const ok = certos.includes(g);
+          return `<button type="button" class="atq-g ${ok ? 'on' : ''}" data-atq="golpe|${i}" aria-pressed="${ok}" ${ATQ_CA ? 'disabled' : ''}><small>#${g.n}</small><b>${totalAcerto(a, g)}</b><i>${g.crit ? 'crítico' : ok ? 'acertou' : 'errou'}</i></button>`; }).join('')}</div>`
+      : `<div class="atq-main"><span class="atq-v">${tot}</span><div class="atq-d">${esc(a.detail)}${ex ? ` <b>${ex > 0 ? '+' : '−'}${Math.abs(ex)}</b>` : ''}${g0.crit ? '<em>Crítico! Os dois dados no máximo.</em>' : ''}</div></div>`}
+    <div class="atq-linha">
+      <label class="atq-ca">C.A do alvo<input id="atqCa" class="in mono" inputmode="numeric" maxlength="2" value="${ATQ_CA || ''}" placeholder="?" autocomplete="off"></label>
+      <span class="atq-r ${ATQ_CA || varios ? (acertou ? 'ok' : 'ruim') : ''}" role="status">${texto}</span>
+    </div>
+    ${varios && !ATQ_CA ? '<p class="hint">Toque nos golpes que erraram, ou escreva a C.A do alvo.</p>' : ''}
+    <div class="atq-sit">
+      ${sit.map(s=>{ const n = a.sit[s.id] || 0; return `<button type="button" class="${n ? 'on' : ''}" data-atq="sit|${esc(s.id)}" aria-pressed="${!!n}" title="${esc(s.q)}"><b>${esc(s.n)} +${s.v*(n || 1)}</b><span>${esc(s.q)}</span></button>`; }).join('')}
+      ${!varios && cx > 1 ? `<button type="button" class="${g0.crit ? 'on' : ''}" data-atq="crit" aria-pressed="${g0.crit}"><b>Crítico ×${cx}</b><span>os dois dados no máximo</span></button>` : ''}
+      <span class="atq-aj"><span>Outro bônus</span><button type="button" data-atq="aj|-1" aria-label="Tirar 1 do acerto">−</button><b>${a.aj > 0 ? '+' : a.aj < 0 ? '−' : ''}${Math.abs(a.aj)}</b><button type="button" data-atq="aj|1" aria-label="Somar 1 no acerto">+</button></span>
+    </div>
+    ${a.efeito ? `<p class="atq-ef">${esc(a.efeito)}</p>` : ''}
+    <footer class="atq-f">
+      ${acertou ? `<button type="button" class="btn red" data-atq="dano">${a.dano ? (varios ? `Rolar dano (${certos.length} golpe${certos.length > 1 ? 's' : ''})` : ATQ_CA ? 'Rolar dano' : 'Acertou: rolar dano') : 'Acertou'}</button>` : ''}
+      <button type="button" class="btn ${acertou ? 'ghost' : 'red'}" data-atq="errou">Errou</button>
+      ${insp}
+    </footer>`;
+  if(foco){ const i = document.getElementById('atqCa'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+}
+function linhaAcerto(a, gs){
+  const l = situacoesAcerto(a).filter(s=>a.sit[s.id]).map(s=>`${s.n} +${s.v*a.sit[s.id]}`);
+  if(a.aj) l.push(`outro bônus ${a.aj > 0 ? '+' : '−'}${Math.abs(a.aj)}`);
+  return `Acerto ${gs.map(g=>totalAcerto(a, g)).join(', ')}${ATQ_CA ? ` contra C.A ${ATQ_CA}` : ''}${l.length ? ` (${l.join(', ')})` : ''}`;
+}
+function resolverAtaque(acertou){
+  const a = ATQ; if(!a || !a.golpes) return;
+  if(a.sid !== fichaDoAtaque()){ fecharAtaque(); toast('Ataque cancelado', 'Você abriu outra ficha.'); return; }
+  const gs = acertou ? golpesCertos(a) : a.golpes, linha = linhaAcerto(a, gs), varios = a.hits > 1;
+  if(acertou && !gs.length) return;
+  if(a.sit.duelista){ S.classUsed = Math.min(2, (+S.classUsed || 0) + 1); renderCombat(); }
+  fecharAtaque();
+  if(!acertou){ log(`${a.nome} · errou`, linha, null); save(); renderLog(); toast(`${a.nome} errou`, linha); return; }
+  if(!a.dano){ log(`${a.nome} · acertou`, linha + (a.efeito ? ` · ${a.efeito}` : ''), null); save(); renderLog(); toast(`${a.nome} acertou`, a.efeito || linha); return; }
+  const cx = !varios && gs[0].crit ? critMult(a.crit) : 1;
+  doRoll(`${a.nome} · dano${varios ? ` (${gs.length} de ${a.hits})` : ''}`, ()=>{
+    const r = a.dano(gs);
+    return {total:r.total*cx, detail:`${r.detail}${cx > 1 ? ` | CRÍTICO ×${cx}` : ''} | ${linha}`};
+  });
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-atq]'); if(!b || !ATQ) return;
+  const a = ATQ, [k, v] = b.dataset.atq.split('|');
+  if(k === 'fechar'){ fecharAtaque(); return; }
+  if(k === 'dano' || k === 'errou'){ resolverAtaque(k === 'dano'); return; }
+  if(k === 'insp'){ lastRoll = a.ultima; reroll(v); return; }
+  if(k === 'golpe') a.golpes[+v].on = !a.golpes[+v].on;
+  else if(k === 'crit') a.golpes[0].crit = !a.golpes[0].crit;
+  else if(k === 'aj') a.aj = clamp(a.aj + (+v), -20, 20);
+  else if(k === 'sit'){ const s = situacoesAcerto(a).find(x=>x.id === v); if(s) a.sit[v] = ((a.sit[v] || 0) + 1) % (s.max + 1); }
+  renderAtaque();
+  document.querySelector(`#atq [data-atq="${CSS.escape(b.dataset.atq)}"]`)?.focus();
+});
+document.addEventListener('input', e=>{
+  if(e.target.id !== 'atqCa') return;
+  ATQ_CA = Math.max(0, parseInt(e.target.value.replace(/\D+/g, '')) || 0); renderAtaque();
+});
+document.addEventListener('keydown', e=>{
+  if(!ATQ || !e.target.closest?.('#atq')) return;
+  if(e.key === 'Escape') fecharAtaque();
+  else if(e.key === 'Enter' && e.target.id === 'atqCa') resolverAtaque(golpesCertos(ATQ).length > 0);
+});
+window.addEventListener('hashchange', ()=>{ if(ATQ && location.hash && location.hash !== '#ficha') fecharAtaque(); });
 
 /* fn() → {total, detail}. Guarda para permitir reroll com inspiração. */
 function doRoll(title, fn, opts={}){
@@ -4994,9 +5291,10 @@ function doRoll(title, fn, opts={}){
     renderBonus();
   }
   const r = fn();
-  lastRoll = {title, fn};
+  lastRoll = {title, fn, opts};
   log(title, r.detail, r.total); save(); renderLog();
   if(CUR.id && !RO) shareRoll(title, r);
+  if(opts.acerto){ receberAcerto(opts.acerto, r, dadoAnim(S.info.nome || 'Lutador sem nome', title, r) ? 2300 : 0); return; }
   const insp = (S.insp.comum||S.insp.combate) && !opts.noInsp
     ? `${S.insp.comum?`<button class="btn sm ghost" data-reroll="comum">Inspiração +4</button>`:''}${S.insp.combate?`<button class="btn sm ghost" data-reroll="combate">Inspiração +1d8</button>`:''}` : '';
   const anim = dadoAnim(S.info.nome || 'Lutador sem nome', title, r);
@@ -5005,12 +5303,12 @@ function doRoll(title, fn, opts={}){
 function reroll(kind){
   if(!lastRoll || !S.insp[kind]) return;
   S.insp[kind]--;
-  const {title, fn} = lastRoll;
+  const {title, fn, opts} = lastRoll;
   doRoll(`${title} (reroll)`, ()=>{
     const r = fn();
-    if(kind==='comum') return {total:r.total+4, detail:r.detail+' + Inspiração 4'};
-    const d = rollDie(8); return {total:r.total+d, detail:r.detail+` + Inspiração d8[${d}]`};
-  }, {semBonus:true});   // o bônus livre já está dentro da rolagem original
+    if(kind==='comum') return somarRoll(r, 4, ' + Inspiração 4');
+    const d = rollDie(8); return somarRoll(r, d, ` + Inspiração d8[${d}]`);
+  }, {...opts, semBonus:true});   // o bônus livre já está dentro da rolagem original
   renderCombat();
 }
 
@@ -5040,28 +5338,17 @@ function dmgBonuses(parts){
 }
 function useMove(key){
   const [sid, idx] = key.split(':'); const m = STYLES[sid].m[+idx]; const sl = S.golpes[key]||0;
-  const p = parseDmg(m);
+  const p = parseDmg(m), ac = acertoDe(m);
   const buffs = buffsPara(`golpe:${key}`, !!p && !m.red);
   const cost = custoComBuffs(costOf(m, sl), buffs);
   if(cost > S.es){ toast('E.S insuficiente', `${m.n} custa ${cost} E.S — você tem ${S.es}.`); return; }
   S.es -= cost;
-  const effTxt = m.eff ? tmpl(m.eff, sl) : '';
-  if(p){
-    const hits = m.hits ? tmpl('{'+m.hits+'}', sl) : 1;
-    doRoll(`${m.n}${cost?` (−${cost} E.S)`:''}`, ()=>{
-      let total = 0; const segs = [];
-      for(let h=0; h<hits; h++){
-        const rolls = p.dice.map(k=>rollDie(S.attrs[k]));
-        const base = p.mode==='HR' ? Math.max(...rolls) : p.mode==='LR' ? Math.min(...rolls) : rolls.reduce((a,b)=>a+b,0);
-        const fixed = p.flat + p.slm*sl;
-        const v = base*p.mult + fixed;
-        total += v;
-        segs.push(`${hits>1?`#${h+1} `:''}${p.mode}[${rolls.join(',')}]=${base}${p.mult>1?'×'+p.mult:''}${fixed?' + '+fixed:''} = ${v}`);
-      }
-      const parts = [];
-      if(!m.red) total += dmgBonuses(parts);
-      return aplicarBuffs({total: Math.max(0,total), detail: segs.join(' | ') + (parts.length?' | '+parts.join(' + '):'') + (m.crit?` · crítico ${m.crit}`:'')}, buffs);
-    });
+  const effTxt = m.eff ? tmpl(m.eff, sl) : '', hits = m.hits ? +tmpl('{'+m.hits+'}', sl) : 1;
+  if(ac){   // ataque: primeiro o acerto; o dano só rola se acertar
+    iniciarAtaque({nome:m.n, dados:ac.split('+'), hits, custo:cost, crit:m.crit, efeito:effTxt, dano:gs=>aplicarBuffs(danoDoGolpe(m, p, sl, hits, gs), buffs)});
+    consumirBuffs(buffs);
+  } else if(p){   // defesa: rola quanto reduz
+    doRoll(`${m.n}${cost?` (−${cost} E.S)`:''} · redução`, ()=>{ const r = rolarGolpes(p, sl, 1, '', null); return aplicarBuffs({total:Math.max(0, r.total), detail:r.segs.join(' | ') + (m.crit?` · crítico ${m.crit}`:'')}, buffs); });
     consumirBuffs(buffs);
   } else if(m.test){
     const [a,b] = m.test.split('+');
@@ -5231,7 +5518,8 @@ document.addEventListener('click', e=>{
     const w = S.armas[+d.watk]; let dmg = parseInt(w.dano)||0; const parts = [`${w.nome||'Arma'} ${dmg}`];
     if(S.classe==='brigao' && w.tipo==='Improvisadas'){ dmg += 4; parts.push('Brigão +4'); }
     const buffs = buffsPara(`arma:${w.nome||''}`, true);
-    doRoll(`Ataque · ${w.nome||'arma'}`, ()=>{ const p=[...parts]; const extra = dmgBonuses(p); return aplicarBuffs({total:Math.max(0,dmg+extra), detail:p.join(' + ')}, buffs); });
+    iniciarAtaque({nome:w.nome||'Arma', dados:acertoArma(w), corpo:w.tipo !== 'Armas de fogo', extra:S.classe==='brigao' && w.tipo==='Improvisadas' ? [['Brigão', 4]] : [],
+      dano:()=>{ const p=[...parts]; const extra = dmgBonuses(p); return aplicarBuffs({total:Math.max(0,dmg+extra), detail:p.join(' + ')}, buffs); }});
     consumirBuffs(buffs);
     return;
   }
@@ -6011,6 +6299,7 @@ function renderMyMoves(){
     const p = parseDmg(m), cost = costOf(m, sl), belt = m.b >= 0 ? BELTS[m.b] : null;
     const stats = [];
     if(m.cost !== '') stats.push(`<span><b>GASTO</b>${cost} E.S</span>`);
+    if(acertoDe(m)) stats.push(`<span class="ac"><b>ACERTO</b>${fmtAcerto(acertoDe(m).split('+'))}</span>`);
     if(p) stats.push(`<span class="dmg"><b>${m.red ? 'REDUÇÃO' : 'DANO'}</b>${fmtDmg(p, sl)}${m.hits ? ` ×${tmpl('{' + m.hits + '}', sl)}` : ''}</span>`);
     if(m.test) stats.push(`<span><b>TESTE</b>${m.test.replace('+', ' + ')}</span>`);
     if(m.crit) stats.push(`<span><b>CRÍTICO</b>${m.crit}</span>`);
