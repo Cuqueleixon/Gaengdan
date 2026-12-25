@@ -400,6 +400,20 @@ table{border-collapse:collapse; width:100%}
 .anat-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
 .anat-list li{padding:2.4mm 0; border-bottom:1px solid var(--line); font-size:8.6pt; line-height:1.45; color:var(--ink-2)}
 .anat-list li > b:first-child{display:block; font-weight:700; font-size:6.4pt; letter-spacing:.22em; text-transform:uppercase; color:var(--yellow); margin-bottom:.6mm}
+.tag.ac b{color:var(--yellow); font-weight:800; margin-right:1.2mm}
+.ac-regra{font-weight:700; font-stretch:90%; font-size:15pt; line-height:1.35; color:var(--ink); max-width:150mm; margin:0 0 6mm}
+#c-acerto .act .e, #c-acerto .ac-notas p{font-size:8.6pt; line-height:1.48}
+#c-acerto .sec{margin-top:6.5mm}
+#c-artes #a-index td{padding-top:1.1mm; padding-bottom:1.1mm} #c-artes .sec{margin-top:6mm !important} #c-artes .anat-list li{padding:1.7mm 0}
+#c-passo2 .sec{margin-top:6mm} #c-passo2 > .sec:first-of-type{margin-top:0} #c-passo2 .ref-tbl td{padding-top:1.6mm; padding-bottom:1.6mm}
+#c-passo4 .steps li{padding:1.5mm 0} #c-passo4 .sec{margin-top:6.5mm} #c-passo4 > .sec:first-of-type{margin-top:0}
+.ac-tab td{padding:1.5mm 3mm 1.5mm 0; font-size:8.8pt}
+.ac-tab td.par{font-family:var(--mono); font-weight:700; font-size:9.4pt; color:var(--yellow); white-space:nowrap; width:31mm}
+.ac-tab td.tp{color:var(--ink-2); width:62mm} .ac-tab td.tp b{color:var(--ink)}
+.ac-tab td.ex{color:var(--ink-3); padding-right:0}
+.ac-notas{display:grid; grid-template-columns:repeat(3,1fr); gap:4mm 7mm}
+.ac-notas b.t{display:block; font-weight:800; font-stretch:82%; font-size:9.4pt; text-transform:uppercase; letter-spacing:.03em; color:var(--ink); margin-bottom:.8mm}
+.ac-notas p{margin:0; color:var(--ink-2)}
 .legend{display:flex; flex-wrap:wrap; gap:2mm 5mm; margin-top:6mm; font-size:8pt; color:var(--ink-2)}
 .legend b{font-family:var(--mono); color:var(--yellow); font-weight:700; margin-right:1.2mm}
 </style>
@@ -569,7 +583,7 @@ table{border-collapse:collapse; width:100%}
     <div class="grid2" style="margin-top:3mm">
       <div class="formula"><span class="k">Q.V — Quantidade de vida</span><span class="f">7 × CON + Nível</span></div>
       <div class="formula"><span class="k">E.S — Estamina</span><span class="f">4 × PRE + Nível</span></div>
-      <div class="formula"><span class="k">C.A — Classe de armadura</span><span class="f">(FOR + AGI) ÷ 2</span></div>
+      <div class="formula"><span class="k">C.A — Classe de armadura</span><span class="f">(FOR + AGI) ÷ 2</span><span class="s">O número que o acerto do atacante precisa alcançar</span></div>
       <div class="formula"><span class="k">Movimentação</span><span class="f">AGI + INT / 1.5</span><span class="s">Arredondando para baixo</span></div>
     </div>
   </div>
@@ -752,8 +766,52 @@ table{border-collapse:collapse; width:100%}
         <li><b>E.S</b>Estamina gasta ao usar. “– SL” fica mais barato a cada nível.</li>
         <li><b>Níveis</b>Quantas vezes a técnica pode ser melhorada com PC.</li>
         <li><b>Tipo</b><span class="y">Passiva</span> está sempre ativa · <span class="y">Reação</span> responde a um ataque · <span class="y">Sustentada</span> dura enquanto a condição se mantiver.</li>
-        <li><b>Dano</b>A fórmula a rolar. O <b>CRÍT</b> multiplica o dano num acerto crítico.</li>
+        <li><b>Acerto</b>Os dois dados que você rola antes do dano, para saber se o golpe pegou.</li>
+        <li><b>Dano</b>A fórmula a rolar depois de acertar. O <b>CRÍT</b> multiplica o dano num acerto crítico.</li>
       </ul>
+    </div>
+  </div>
+</section>
+<section class="page flow" data-run="Artes marciais" id="c-acerto">
+  <h2 class="h2" style="margin-bottom:5mm">Rolagem de acerto</h2>
+  <p class="ac-regra">Para rolar acerto, você deve rodar uma combinação de dois dados antes de rodar o dano de uma habilidade.</p>
+  <div class="grid4">
+    <div class="act"><span class="i">01</span><span class="nm">Pague</span><span class="e">Diga a habilidade e o alvo e gaste o E.S. Ele é gasto mesmo se você errar.</span></div>
+    <div class="act"><span class="i">02</span><span class="nm">Role o acerto</span><span class="e">Role os <b>dois dados</b> de acerto da habilidade e some tudo com seus bônus de acerto.</span></div>
+    <div class="act"><span class="i">03</span><span class="nm">Compare</span><span class="e"><b>Igual ou maior</b> que a C.A do alvo, acertou. Menor, errou.</span></div>
+    <div class="act"><span class="i">04</span><span class="nm">Role o dano</span><span class="e">Só quem acertou rola o dano e aplica o efeito.</span></div>
+  </div>
+
+  <div class="sec">
+    <h3 class="h3">Os dois dados de cada golpe</h3>
+    <p>Toda técnica de ataque já vem com o seu par, escrito em <b>Acerto</b>. Ele muda conforme o jeito do golpe. Na técnica própria, quem escolhe os dois é você (capítulo 09).</p>
+    <table class="tbl ac-tab">
+      <thead><tr><th>Acerto</th><th>Tipo de golpe</th><th>Exemplos</th></tr></thead>
+      <tbody>
+        <tr><td class="par">AGI + FOR</td><td class="tp"><b>Direto</b> · reto e rápido</td><td class="ex">Mae Geri, Middle Kick, Golpe Meteoro</td></tr>
+        <tr><td class="par">FOR + CON</td><td class="tp"><b>Pesado</b> · o corpo inteiro vai junto</td><td class="ex">Cruzado Carregado, Low Kick, Suplex</td></tr>
+        <tr><td class="par">AGI + INT</td><td class="tp"><b>Preciso</b> · mira e tempo certo</td><td class="ex">Jab Preciso, High Kick, Uchi Mata</td></tr>
+        <tr><td class="par">FOR + INT</td><td class="tp"><b>Alavanca</b> · torção, finalização e arremesso</td><td class="ex">Armlock, Kimura, Ippon Seoi Nage</td></tr>
+        <tr><td class="par">AGI + CON</td><td class="tp"><b>Acrobático</b> · giros e saltos</td><td class="ex">Joelhada Voadora, Armada, Chute Tornado</td></tr>
+        <tr><td class="par">AGI + PRE</td><td class="tp"><b>Pressão</b> · finta, ginga e rajada</td><td class="ex">Flurry, Meia-Lua de Frente, Blitz</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <h3 class="h3">Exemplo</h3>
+    <div class="callout"><p>Um boxeador de nível 1 com <b>AGI d8</b>, <b>FOR d8</b> e <b>INT d6</b> usa o <b>Jab Preciso</b> num alvo de <b>C.A 8</b>. Ele paga 6 de E.S e rola o acerto, AGI + INT: tira <b>5</b> no d8 e <b>4</b> no d6. Deu <b>9</b> contra 8: acertou por 1, a diferença entre os dois. Só agora ele rola o dano, (AGI + FOR) HR + 4 + SL*2: tira 3 e 6, fica com o maior e causa 6 + 4 + 2 = <b>12</b>.</p></div>
+  </div>
+
+  <div class="sec">
+    <h3 class="h3">Casos especiais</h3>
+    <div class="ac-notas">
+      <div><b class="t">Vários golpes</b><p>Role um acerto para cada golpe. Só os que acertarem rolam o dano.</p></div>
+      <div><b class="t">Manobras e testes</b><p>Já são um teste contra o alvo, então não rolam acerto. Venceu o teste, funcionou.</p></div>
+      <div><b class="t">Reações</b><p>Bloqueios e esquivas não rolam acerto. Contra-ataques rolam, como qualquer ataque.</p></div>
+      <div><b class="t">Armas e golpe simples</b><p>Golpe simples, arma branca e arma improvisada usam AGI + FOR. Arma de fogo usa AGI + INT.</p></div>
+      <div><b class="t">Crítico</b><p>Os dois dados de acerto caíram no valor máximo. O dano é multiplicado pelo CRÍT da técnica, se ela tiver.</p></div>
+      <div><b class="t">Bônus de acerto</b><p>Arquétipos, classes, passivas e Inspiração somam no total dos dois dados. Estar Caído tira 4.</p></div>
     </div>
   </div>
 </section>
@@ -808,10 +866,11 @@ table{border-collapse:collapse; width:100%}
   </div>
 </section>
 
-<section class="page flow" data-run="Técnica própria">
+<section class="page flow" data-run="Técnica própria" id="c-passo2">
   <div class="sec">
-    <h3 class="h3">Passo 2 · Dados</h3>
-    <p>Escolha <b>até 3 status</b>. Na hora de usar, você rola o dado atual de cada um — se tem FOR d8 e AGI d6, rola um d8 e um d6. Depois escolha como esses dados contam:</p>
+    <h3 class="h3">Passo 2 · Acerto e dados</h3>
+    <p>Primeiro o <b>acerto</b>: escolha <b>dois status diferentes</b> que combinem com o golpe. São os dados que você rola antes do dano. Só têm acerto os ataques e as técnicas ou sustentadas que causam dano.</p>
+    <p>Depois o <b>dano</b>: escolha <b>até 3 status</b>, que podem ser outros. Na hora de usar, você rola o dado atual de cada um — se tem FOR d8 e AGI d6, rola um d8 e um d6. Depois escolha como esses dados contam:</p>
     <div class="grid3" style="margin-top:3mm">
       <div class="act"><span class="lbl">Modo</span><span class="big">HR</span><span class="e"><b>Maior dado.</b> Rola todos e usa só o maior. Constante e seguro.</span></div>
       <div class="act"><span class="lbl">Modo</span><span class="big">AR</span><span class="e"><b>Soma.</b> Soma todos os dados rolados. O mais forte — e o que mais varia.</span></div>
@@ -819,7 +878,7 @@ table{border-collapse:collapse; width:100%}
     </div>
     <div class="grid2" style="margin-top:3mm">
       <div class="formula"><span class="k">Multiplicador · ×1, ×2 ou ×3</span><span class="s" style="font-size:8.6pt; color:var(--ink-2)">Multiplica o resultado do modo. No livro aparece colado nele: <span class="mono y">HR2</span> é o maior dado ×2, <span class="mono y">AR3</span> é a soma ×3.</span></div>
-      <div class="formula"><span class="k">Crítico · nenhum, ×2 ou ×3</span><span class="s" style="font-size:8.6pt; color:var(--ink-2)">Quanto o dano é multiplicado num acerto crítico. Manobras e passivas não têm crítico.</span></div>
+      <div class="formula"><span class="k">Crítico · nenhum, ×2 ou ×3</span><span class="s" style="font-size:8.6pt; color:var(--ink-2)">Quanto o dano é multiplicado quando os dois dados de acerto caem no máximo. Manobras e passivas não têm crítico.</span></div>
     </div>
   </div>
 
@@ -828,7 +887,7 @@ table{border-collapse:collapse; width:100%}
     <div class="grid4">
       <div class="act"><span class="lbl">Bônus fixo</span><span class="e">Somado a todo uso, em qualquer nível.</span></div>
       <div class="act"><span class="lbl">+ por nível</span><span class="e">Multiplica o nível (SL). “+ SL*2” soma 2 por nível.</span></div>
-      <div class="act"><span class="lbl">Golpes por uso</span><span class="e">Quantas vezes a rolagem acontece num uso. Cada golpe rola de novo.</span></div>
+      <div class="act"><span class="lbl">Golpes por uso</span><span class="e">Quantas vezes você bate num uso. Cada golpe rola acerto e dano.</span></div>
       <div class="act"><span class="lbl">Gasto de E.S</span><span class="e">Estamina paga ao usar. Passivas não gastam.</span></div>
     </div>
     <p style="margin:4.5mm 0 2mm">Use as técnicas do livro como régua. Estes são os valores que elas usam em cada faixa:</p>
@@ -846,13 +905,13 @@ table{border-collapse:collapse; width:100%}
 
   <div class="sec grow">
     <div class="grid2 cards">
-      <div class="callout"><p class="lbl y" style="margin-bottom:1.6mm">Vários golpes</p><p>Com mais de 1 golpe por uso, cada golpe rola os dados e soma o bônus de novo. É assim que funcionam o Flurry do Boxe e os Punhos em Rajada do Kung-Fu.</p></div>
+      <div class="callout"><p class="lbl y" style="margin-bottom:1.6mm">Vários golpes</p><p>Com mais de 1 golpe por uso, cada golpe rola o próprio acerto. Os que acertam rolam o dano e somam o bônus de novo. É assim que funcionam o Flurry do Boxe e os Punhos em Rajada do Kung-Fu.</p></div>
       <div class="callout"><p class="lbl y" style="margin-bottom:1.6mm">Manobras</p><p>Somam os dados escolhidos num teste contra o alvo, como as quedas do Jiu-Jitsu e do Judô. Sem modo, multiplicador ou crítico — só o efeito, se vencer.</p></div>
     </div>
   </div>
 </section>
 
-<section class="page flow" data-run="Técnica própria">
+<section class="page flow" data-run="Técnica própria" id="c-passo4">
   <div class="sec">
     <h3 class="h3">Passo 4 · Efeito</h3>
     <p>Descreva o golpe e o que ele causa além do dano. Os efeitos do capítulo 04 são os mais fáceis de usar:</p>
@@ -873,7 +932,8 @@ table{border-collapse:collapse; width:100%}
         <p>Um lutador dos Kurogane Dogs com <b>FOR d8</b> e <b>CON d6</b> quer um golpe de faixa branca que machuque e assuste.</p>
         <ul class="steps">
           <li><b>Conceito</b>Mordida do Cão de Ferro · Ataque</li>
-          <li><b>Dados</b>FOR + CON · modo HR · ×1</li>
+          <li><b>Acerto</b>FOR + CON</li>
+          <li><b>Dano</b>FOR + CON · modo HR · ×1</li>
           <li><b>Crítico</b>×2</li>
           <li><b>Escala</b>Bônus fixo 4 · +2 por nível · 1 golpe</li>
           <li><b>Custo</b>6 de E.S · nível 1 (1 PC)</li>
@@ -913,7 +973,7 @@ table{border-collapse:collapse; width:100%}
     <div class="grid2 cards">
       <div class="card tip"><span class="i">01</span><p><b>Mais dados, mais custo.</b> Três dados ou o modo AR causam bem mais dano que dois dados em HR. Compense com um gasto de E.S maior ou um bônus fixo menor.</p></div>
       <div class="card tip"><span class="i">02</span><p><b>Multiplicador é coisa de faixa alta.</b> No livro, ×2 aparece a partir da faixa roxa e ×3 só na preta.</p></div>
-      <div class="card tip"><span class="i">03</span><p><b>Golpes por uso multiplicam tudo.</b> Uma rajada de 3 golpes rola o dano três vezes — mantenha o bônus baixo, como o “+3 por golpe” do Flurry.</p></div>
+      <div class="card tip"><span class="i">03</span><p><b>Golpes por uso multiplicam tudo.</b> Uma rajada de 3 golpes pode rolar o dano três vezes — mantenha o bônus baixo, como o “+3 por golpe” do Flurry.</p></div>
       <div class="card tip"><span class="i">04</span><p><b>Bônus somam.</b> O arquétipo Lealdade ao Estilo (+2 de dano e acerto) vale para a técnica própria, e os bônus de dano da classe (como o 1d8 do Demolidor) também — exceto em reações.</p></div>
       <div class="card tip"><span class="i">05</span><p><b>Combine com o personagem.</b> Escolha status, tipo e efeito que façam sentido para o estilo de luta e a história dele, como nos arquétipos.</p></div>
       <div class="card tip"><span class="i">06</span><p><b>O mestre fecha.</b> Toda técnica própria passa pelo mestre antes de entrar na ficha.</p></div>
@@ -929,8 +989,9 @@ table{border-collapse:collapse; width:100%}
         <div><span class="lbl">Faixa</span></div>
         <div><span class="lbl">Nível</span><span class="pips"><i></i><i></i><i></i><i></i><i></i></span></div>
       </div>
-      <div class="bl-row">
-        <div><span class="lbl">Dados (até 3)</span><span class="opts">FOR · CON · AGI · INT · PRE</span></div>
+      <div class="bl-row four">
+        <div><span class="lbl">Acerto (2)</span><span class="opts">FOR · CON · AGI · INT · PRE</span></div>
+        <div><span class="lbl">Dano (até 3)</span><span class="opts">FOR · CON · AGI · INT · PRE</span></div>
         <div><span class="lbl">Modo</span><span class="opts">HR · AR · LR</span></div>
         <div><span class="lbl">Mult. / Crítico</span><span class="opts">×1 ×2 ×3 / – ×2 ×3</span></div>
       </div>
@@ -1264,7 +1325,7 @@ const STYLES = [
   {n:"Ippon Seoi Nage (Arremesso de Ombro)", lv:4, b:"Amarela", g:"12", r:"Alvo agarrado", d:"(Força + Vigor) AR + 10 + SL*3"},
   {n:"Kesa Katame (Imobilização)", lv:4, b:"Azul", k:"Sustentada", e:["Se imobilizar o alvo:","• Ele só pode tentar escapar por (Força + Vigor)","• Sofre 4 + SL*2 de dano por turno"]},
   {n:"Kuzushi", b:"Verde", k:"Passiva", e:["Sempre que acertar um golpe, o alvo recebe −1 de acerto no próximo turno."], f:"A arte do desequilíbrio."},
-  {n:"Harai Goshi", lv:4, b:"Roxa", g:"20 – SL", e:["Se vencer o teste:"], d:"(Força + Vigor) HR2 + 16 + SL5"},
+  {n:"Harai Goshi", lv:4, b:"Roxa", g:"20 – SL", e:["A rolagem de acerto já é o teste do arremesso."], d:"(Força + Vigor) HR2 + 16 + SL5"},
   {n:"Sankaku Jime (Triângulo)", lv:3, b:"Marrom", g:"22 – SL", r:"Alvo caído", d:"(Força + Agilidade) HR + 14 + SL*6", e:["Se crítico → o alvo perde 2 turnos."]},
   {n:"Mestre da Quebrada", b:"Preta", k:"Passiva", e:["Quando derrubar alguém no chão → recebe +2 de acerto e +5 de dano no próximo ataque."]}
  ]}
@@ -1412,11 +1473,23 @@ $('#classes2').innerHTML = CLASSES.slice(4).map((c,i)=>clsHTML(c,i+4)).join('');
 
 // artes marciais
 $('#a-index tbody').innerHTML = STYLES.map((s,i)=>`<tr><td class="n">${pad(i+1)}</td><td class="nm">${s.nm}</td><td class="muted">${s.foco}</td><td class="muted">${s.t.length}</td><td class="pg" data-pg="s-${i+1}"></td></tr>`).join('');
+/* v3.10 · dois dados de acerto de cada golpe (iguais aos da ficha) */
+const ACERTO_GOLPES = {
+  'AGI+FOR': ['Jab Duplo', 'Uppercut Ascendente', 'Golpe Meteoro', 'Teep (Chute Frontal)', 'Joelhada Ascendente', 'Gyaku-Zuki (Soco de Reverso)', 'Mae Geri (Chute Frontal)', 'Martelo do Vento', 'Jab-Cruzado', 'Middle Kick', 'Gancho de Esquerda', 'Palma do Tigre', 'Ap Chagi (Chute Frontal)', 'Dollyo Chagi (Chute Circular)'],
+  'FOR+CON': ['Cruzado Carregado', 'Overhand Demolidor', 'Cotovelo Curto', 'Chute Circular Pesado (Low Kick)', 'Yoko Geri (Chute Lateral)', 'Benção Pesada', 'Suplex', 'Slam Brutal', 'Lariat', 'German Suplex', 'Chute Baixo (Low Kick)', 'Cotovelo Curvo'],
+  'AGI+INT': ['Jab Preciso', 'Contra-Golpe Técnico', 'Gancho no Fígado', 'Kizami-Zuki (Soco Avançado)', 'Mawashi Geri (Chute Circular)', 'Chute Alto (High Kick)', 'Golpe Relaxado', 'Naeryo Chagi (Chute Machado)', 'Uchi Mata'],
+  'FOR+INT': ['Chave de Braço (Armlock)', 'Triângulo (Triângulo de Perna)', 'Kimura', 'Palma Explosiva (Fa Jin)', 'Golpe de Alavanca', 'Golpe Frio', 'Ruptura Articular', 'Ippon Seoi Nage (Arremesso de Ombro)', 'Harai Goshi', 'Sankaku Jime (Triângulo)'],
+  'AGI+CON': ['Joelhada Voadora', 'Ushiro Geri (Chute Giratório)', 'Armada', 'Aú Batido', 'Spinning Back Fist', 'Chute Giratório do Dragão', 'Asas do Dragão', 'Barrage Aérea', 'Chute Tornado', 'Voadora Dupla', 'Dwi Chagi (Chute de Costas)'],
+  'AGI+PRE': ['Flurry (Rajada de Socos)', 'Oito Armas Despertas', 'Meia-Lua de Frente', 'Queixada', 'Blitz', 'Punhos em Rajada', 'Chute Sem Sombra'],
+};
+const ACERTO_DE = Object.fromEntries(Object.entries(ACERTO_GOLPES).flatMap(([k,l]) => l.map(n => [n, k])));
 const tecHTML = (t,i) => {
   const tags = [];
   if (t.b) tags.push(`<span class="tag"><i class="belt b-${beltKey(t.b)}"></i>${t.b}</span>`);
   if (t.g) tags.push(`<span class="tag es"><b>${t.g}</b>E.S</span>`);
   if (t.k && t.k !== 'Instantâneo') tags.push(`<span class="tag kind">${t.k}</span>`);
+  const ac = t.ac || ACERTO_DE[t.n];
+  if (ac) tags.push(`<span class="tag ac"><b>Acerto</b>${ac.replace('+', ' + ')}</span>`);
   if (t.a) tags.push(`<span class="tag">${t.a}</span>`);
   if (t.c && !t.d) tags.push(`<span class="tag kind">Crítico ${t.c}</span>`);
   const eff = (t.e||[]);
@@ -1432,7 +1505,7 @@ const tecHTML = (t,i) => {
   </div>`;
 };
 $('#anat-card').innerHTML = tecHTML(STYLES[0].t[0], 0);
-$('#ex-card').innerHTML = tecHTML({n:"Mordida do Cão de Ferro", lv:5, b:"Branca", g:"6", a:"Própria", d:"(Força + Constituição) HR + 4 + SL*2", c:"x2", e:["Se acertar por 5+ → o alvo fica Amedrontado."], f:"A matilha não late antes de morder."}, 0).replace('<span class="ix">01</span>', '<span class="ix">TP</span>');
+$('#ex-card').innerHTML = tecHTML({n:"Mordida do Cão de Ferro", ac:"FOR+CON", lv:5, b:"Branca", g:"6", a:"Própria", d:"(Força + Constituição) HR + 4 + SL*2", c:"x2", e:["Se acertar por 5+ → o alvo fica Amedrontado."], f:"A matilha não late antes de morder."}, 0).replace('<span class="ix">01</span>', '<span class="ix">TP</span>');
 const PER_PAGE = 8; // técnicas por folha
 $('#styles').innerHTML = STYLES.map((s,i)=>{
   const cut = s.t.length > 12 ? PER_PAGE : s.t.length;
@@ -1579,7 +1652,7 @@ const CH = [
  ['05','Regras alternativas','Inspiração, ações, morte e penalidades','c-regras'],
  ['06','Itens e consumíveis','Armas, objetos improvisados e recuperação','c-itens'],
  ['07','Classes','10 classes e seus bônus','c-classes'],
- ['08','Artes marciais','11 estilos e suas técnicas','c-artes'],
+ ['08','Artes marciais','Rolagem de acerto, 11 estilos e suas técnicas','c-artes'],
  ['09','Técnica própria','Como criar a sua, passo a passo','c-tecnica']
 ];
 $('#toc').innerHTML = CH.map(c=>`<li><a class="toc-a" href="#${c[3]}"><span class="n">${c[0]}</span><span class="t">${c[1]}<small>${c[2]}</small></span><span class="p">${TOC[c[3]]||'—'}</span></a></li>`).join('');
