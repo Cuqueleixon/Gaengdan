@@ -1,14 +1,14 @@
 {
   "name": "Gaengdan",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "manifest_version": 1,
   "description": "Fichas do RPG Gaengdan no Owlbear: vida, combate, rolagens e pop-ups do mestre.",
-  "icon": "/icon.svg",
-  "background_url": "/background.html",
+  "icon": "/Gaengdan/owlbear/icon.svg",
+  "background_url": "/Gaengdan/owlbear/background.html",
   "action": {
     "title": "Gaengdan",
-    "icon": "/icon.svg",
-    "popover": "/",
+    "icon": "/Gaengdan/owlbear/icon.svg",
+    "popover": "/Gaengdan/owlbear/",
     "width": 440,
     "height": 760
   }
